@@ -1,17 +1,25 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNewOrderForm, useCustomerSearch } from "@/hooks";
 import type { Order, Customer } from "@/types";
 import { CustomerSearchModal } from "./CustomerSearchModal";
 import { User } from "@supabase/supabase-js";
 import Link from "next/link";
 import { newCustomerPathName } from "@/app/protected/orders/constants/ordersPathName";
-import { items } from "@/constants";
+import { itemsService, itemsProduct } from "@/constants";
 import { PenLine } from "lucide-react";
 
 export const NewOrderForm = ({ user }: { user: User | null }) => {
   const [isItemsDropdown, setIsItemsDropdown] = useState(true);
   const [newItem, setNewItem] = useState<'service' | 'product'>('service')
+  const [items, setItems] = useState<string[]>([]);
+  useEffect(() => {
+    if (newItem === 'service') {
+      setItems(itemsService)
+    } else {
+      setItems(itemsProduct)
+    }
+  }, [newItem])
   const initialData = {
     customer_id: "",
     address: "",
@@ -142,7 +150,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
               <select
                 name="items"
                 onChange={handleChange}
-                defaultValue=""
+                value={formData.items ?? ""}
                 required
                 className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 transition-all cursor-pointer"
               >
@@ -168,6 +176,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
             <button
               type="button"
               onClick={() => {
+                setFormData((prev) => ({ ...prev, items: "" }));
                 setIsItemsDropdown(true)
                 setNewItem((prev) => prev === 'service' ? 'product' : 'service')
               }}
