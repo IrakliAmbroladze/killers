@@ -7,9 +7,11 @@ import { User } from "@supabase/supabase-js";
 import Link from "next/link";
 import { newCustomerPathName } from "@/app/protected/orders/constants/ordersPathName";
 import { items } from "@/constants";
+import { PenLine } from "lucide-react";
 
 export const NewOrderForm = ({ user }: { user: User | null }) => {
   const [isItemsDropdown, setIsItemsDropdown] = useState(true);
+  const [newItem, setNewItem] = useState<'service' | 'product'>('service')
   const initialData = {
     customer_id: "",
     address: "",
@@ -165,10 +167,20 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
             )}
             <button
               type="button"
-              onClick={() => setIsItemsDropdown((prev) => !prev)}
+              onClick={() => {
+                setIsItemsDropdown(true)
+                setNewItem((prev) => prev === 'service' ? 'product' : 'service')
+              }}
+              className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg transition-all active:scale-95 cursor-pointer min-w-28"
+            >
+              {newItem === 'service' ? "სერვისი" : "პროდუქტი"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsItemsDropdown(false)}
               className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg transition-all active:scale-95 cursor-pointer"
             >
-              {isItemsDropdown ? "manual" : "dropdown"}
+              <PenLine size={16} />
             </button>
           </div>
 
