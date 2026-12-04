@@ -91,7 +91,11 @@ export const getColumnDefs = (
         values: ["გადარიცხვა", "ხელზე"],
       },
     },
-    { field: "items" },
+    {
+      field: "items",
+      editable: false,
+      cellRenderer: Renderer.createEditButton(),
+    },
     {
       headerName: "Total",
       field: "price",
