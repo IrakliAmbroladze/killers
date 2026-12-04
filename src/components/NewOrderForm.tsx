@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNewOrderForm, useCustomerSearch } from "@/hooks";
 import type { Order, Customer } from "@/types";
 import { CustomerSearchModal } from "./CustomerSearchModal";
@@ -10,9 +10,15 @@ import { itemsService, itemsProduct } from "@/constants";
 import { PenLine } from "lucide-react";
 
 export const NewOrderForm = ({ user }: { user: User | null }) => {
+  const itemsRef = useRef<HTMLInputElement | null>(null);
   const [isItemsDropdown, setIsItemsDropdown] = useState(true);
   const [newItem, setNewItem] = useState<'service' | 'product'>('service')
   const [items, setItems] = useState<string[]>([]);
+  useEffect(() => {
+    if (!isItemsDropdown) {
+      itemsRef.current?.focus();
+    }
+  }, [isItemsDropdown]);
   useEffect(() => {
     if (newItem === 'service') {
       setItems(itemsService)
@@ -165,6 +171,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
               </select>
             ) : (
               <input
+                ref={itemsRef}
                 name="items"
                 placeholder="items"
                 value={formData.items ?? ""}
