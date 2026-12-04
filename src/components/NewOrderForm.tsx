@@ -12,7 +12,7 @@ import { PenLine } from "lucide-react";
 export const NewOrderForm = ({ user }: { user: User | null }) => {
   const itemsRef = useRef<HTMLInputElement | null>(null);
   const [isItemsDropdown, setIsItemsDropdown] = useState(true);
-  const [newItem, setNewItem] = useState<'service' | 'product'>('service')
+  const [newItem, setNewItem] = useState<"service" | "product">("service");
   const [items, setItems] = useState<string[]>([]);
   useEffect(() => {
     if (!isItemsDropdown) {
@@ -20,12 +20,12 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
     }
   }, [isItemsDropdown]);
   useEffect(() => {
-    if (newItem === 'service') {
-      setItems(itemsService)
+    if (newItem === "service") {
+      setItems(itemsService);
     } else {
-      setItems(itemsProduct)
+      setItems(itemsProduct);
     }
-  }, [newItem])
+  }, [newItem]);
   const initialData = {
     customer_id: "",
     address: "",
@@ -151,7 +151,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
             </select>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col lg:flex-row items-center gap-2">
             {isItemsDropdown ? (
               <select
                 name="items"
@@ -180,24 +180,28 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
                 className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 placeholder:text-zinc-400 transition-all"
               />
             )}
-            <button
-              type="button"
-              onClick={() => {
-                setFormData((prev) => ({ ...prev, items: "" }));
-                setIsItemsDropdown(true)
-                setNewItem((prev) => prev === 'service' ? 'product' : 'service')
-              }}
-              className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg transition-all active:scale-95 cursor-pointer min-w-28"
-            >
-              {newItem === 'service' ? "სერვისი" : "პროდუქტი"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsItemsDropdown(false)}
-              className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg transition-all active:scale-95 cursor-pointer"
-            >
-              <PenLine size={16} />
-            </button>
+            <div className="flex items-center gap-2 w-full">
+              <button
+                type="button"
+                onClick={() => {
+                  setFormData((prev) => ({ ...prev, items: "" }));
+                  setIsItemsDropdown(true);
+                  setNewItem((prev) =>
+                    prev === "service" ? "product" : "service",
+                  );
+                }}
+                className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg transition-all active:scale-95 cursor-pointer min-w-28 flex-1"
+              >
+                {newItem === "service" ? "სერვისი" : "პროდუქტი"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsItemsDropdown(false)}
+                className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg transition-all active:scale-95 cursor-pointer"
+              >
+                <PenLine size={16} />
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
