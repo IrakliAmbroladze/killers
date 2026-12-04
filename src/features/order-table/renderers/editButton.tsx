@@ -1,28 +1,28 @@
 import type { ICellRendererParams } from "ag-grid-community";
-import { useOrderModal } from "@/hooks/useOrderModal";
 import { MdEdit } from "react-icons/md";
 import { OrderExtended } from "@/types";
+import Modal from "@/components/ui/modal";
+import { useState } from "react";
 
 export const createEditButton = () => {
   return function ViewButton(props: ICellRendererParams<OrderExtended>) {
-    const { openOrder } = useOrderModal();
+    const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const value = props?.value ?? "";
-    const handleView = (orderId: string) => {
-      openOrder(orderId);
-    };
 
     return (
       <>
         <button
           className="cursor-pointer"
           onClick={() => {
-            console.log({ props });
-            if (props.data?.id) handleView(props.data.id);
+            setIsModalOpen(true);
           }}
         >
           <MdEdit />
         </button>
         <span>{value}</span>
+        <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+          <span>{value}</span>
+        </Modal>
       </>
     );
   };
