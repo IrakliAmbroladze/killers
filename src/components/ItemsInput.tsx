@@ -1,22 +1,22 @@
-import { ChangeEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { itemsService, itemsProduct } from "@/constants";
 import { PenLine } from "lucide-react";
 
 type ItemsInputProps = {
-  handleChange: (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
   value: string;
   updateFormData: (key: string, value: string) => void;
 };
 
-export const ItemsInput = ({
-  updateFormData,
-  handleChange,
-  value = "",
-}: ItemsInputProps) => {
+export const ItemsInput = ({ updateFormData, value = "" }: ItemsInputProps) => {
   const [isItemsDropdown, setIsItemsDropdown] = useState(true);
   const itemsRef = useRef<HTMLInputElement | null>(null);
   const [newItem, setNewItem] = useState<"service" | "product">("service");
   const [items, setItems] = useState<string[]>([]);
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) => {
+    updateFormData(e.target.name, e.target.value);
+  };
   useEffect(() => {
     if (newItem === "service") {
       setItems(itemsService);
