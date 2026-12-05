@@ -32,4 +32,4 @@ export const ProceduresSection = async ({ searchParams }: Props) => {
       <ToDoDoneList orders={orders} />
     </div>
   );
-}
+};
