@@ -9,6 +9,10 @@ export const createEditButton = () => {
   return function ViewButton(props: ICellRendererParams<OrderExtended>) {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const value = props?.value ?? "";
+    const [item, setItem] = useState(value)
+    const handleSave = () => {
+      console.log(item)
+    }
 
     return (
       <>
@@ -24,9 +28,10 @@ export const createEditButton = () => {
         <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
           <ItemsInput
             handleInputChange={(value: string) => {
-              console.log(value);
+              setItem(value)
             }}
           />
+          <button className="p-2 border" onClick={handleSave}>ცვლილების შენახვა</button>
         </Modal>
       </>
     );
