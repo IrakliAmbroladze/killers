@@ -26,6 +26,9 @@ export const useNewOrderForm = ({
   const updateFormData = (key: string, value: string) =>
     setFormData((prev) => ({ ...prev, [key]: value }));
 
+  const updateItemsInput = (value: string) =>
+    setFormData((prev) => ({ ...prev, items: value }));
+
   const debouncedSearch = useDebouncedCallback(async (value: string) => {
     if (!value.trim()) {
       setCustomer(null);
@@ -90,5 +93,6 @@ export const useNewOrderForm = ({
     handleSubmit,
     handleCustomerBlur,
     updateFormData,
+    updateItemsInput,
   };
 };

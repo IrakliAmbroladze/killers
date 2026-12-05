@@ -3,11 +3,11 @@ import { itemsService, itemsProduct } from "@/constants";
 import { PenLine } from "lucide-react";
 
 type ItemsInputProps = {
-  value: string;
-  updateFormData: (key: string, value: string) => void;
+  handleInputChange: (value: string) => void;
 };
 
-export const ItemsInput = ({ updateFormData, value = "" }: ItemsInputProps) => {
+export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
+  const [inputValue, setInputValue] = useState("");
   const [isItemsDropdown, setIsItemsDropdown] = useState(true);
   const itemsRef = useRef<HTMLInputElement | null>(null);
   const [newItem, setNewItem] = useState<"service" | "product">("service");
@@ -15,7 +15,8 @@ export const ItemsInput = ({ updateFormData, value = "" }: ItemsInputProps) => {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
-    updateFormData(e.target.name, e.target.value);
+    handleInputChange(e.target.value);
+    setInputValue(e.target.value);
   };
   useEffect(() => {
     if (newItem === "service") {
@@ -35,7 +36,7 @@ export const ItemsInput = ({ updateFormData, value = "" }: ItemsInputProps) => {
         <select
           name="items"
           onChange={handleChange}
-          value={value}
+          value={inputValue}
           required
           className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 transition-all cursor-pointer"
         >
@@ -53,7 +54,7 @@ export const ItemsInput = ({ updateFormData, value = "" }: ItemsInputProps) => {
           ref={itemsRef}
           name="items"
           placeholder="items"
-          value={value}
+          value={inputValue}
           onChange={handleChange}
           required
           className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 placeholder:text-zinc-400 transition-all"
@@ -63,7 +64,8 @@ export const ItemsInput = ({ updateFormData, value = "" }: ItemsInputProps) => {
         <button
           type="button"
           onClick={() => {
-            updateFormData("items", "");
+            handleInputChange("");
+            setInputValue("");
             setIsItemsDropdown(true);
             setNewItem((prev) => (prev === "service" ? "product" : "service"));
           }}

@@ -3,6 +3,7 @@ import { MdEdit } from "react-icons/md";
 import { OrderExtended } from "@/types";
 import Modal from "@/components/ui/modal";
 import { useState } from "react";
+import { ItemsInput } from "@/components/ItemsInput";
 
 export const createEditButton = () => {
   return function ViewButton(props: ICellRendererParams<OrderExtended>) {
@@ -21,7 +22,11 @@ export const createEditButton = () => {
         </button>
         <span>{value}</span>
         <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-          <span>{value}</span>
+          <ItemsInput
+            handleInputChange={(value: string) => {
+              console.log(value);
+            }}
+          />
         </Modal>
       </>
     );
