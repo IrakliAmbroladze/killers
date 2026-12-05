@@ -30,6 +30,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
     handleCustomerInput,
     handleSelectCustomer,
     handleCustomerBlur,
+    updateFormData,
   } = useNewOrderForm({
     formData,
     setFormData,
@@ -133,7 +134,11 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
               <option value="2">ხელზე</option>
             </select>
           </div>
-          <ItemsInput {...{ handleChange, formData, setFormData }} />
+          <ItemsInput
+            {...{ handleChange, setFormData }}
+            value={formData?.items ?? ""}
+            updateFormData={updateFormData}
+          />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <input
               name="price"
