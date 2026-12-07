@@ -8,7 +8,6 @@ type ItemsInputProps = {
 
 export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
   const [inputValue, setInputValue] = useState("");
-  const [unitValue, setUnitValue] = useState("");
   const [isItemsDropdown, setIsItemsDropdown] = useState(true);
   const itemsRef = useRef<HTMLInputElement | null>(null);
   const [newItem, setNewItem] = useState<"service" | "product">("service");
@@ -62,30 +61,6 @@ export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
         />
       )}
       <div className="flex items-center gap-2 w-full">
-        <input type="number" className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg  w-16  " />
-        <select
-          name="unit"
-          onChange={(e) => setUnitValue(e.target.value)}
-          value={unitValue}
-          required
-          className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg  w-32"
-        >
-          <option value="" disabled hidden>
-            ერთეული
-          </option>
-          <option>
-            ცალი
-          </option>
-          <option>
-            კგ
-          </option>
-          <option>
-            გრამი
-          </option>
-          <option value="litre">
-            ლიტრი
-          </option>
-        </select>
         <button
           type="button"
           onClick={() => {

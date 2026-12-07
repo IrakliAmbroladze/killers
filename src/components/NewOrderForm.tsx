@@ -7,6 +7,7 @@ import { User } from "@supabase/supabase-js";
 import Link from "next/link";
 import { newCustomerPathName } from "@/app/protected/orders/constants/ordersPathName";
 import { ItemsInput } from "./ItemsInput";
+import { ItemsQuantity } from "./ItemsQuantity";
 
 export const NewOrderForm = ({ user }: { user: User | null }) => {
   const initialData = {
@@ -135,6 +136,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
             </select>
           </div>
           <ItemsInput handleInputChange={updateItemsInput} />
+          <ItemsQuantity />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <input
               name="price"
