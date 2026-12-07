@@ -136,7 +136,11 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
             </select>
           </div>
           <ItemsInput handleInputChange={updateItemsInput} />
-          <ItemsQuantity />
+          <ItemsQuantity handleChange={
+            ({ quantity, unit }) => {
+              console.log(quantity, unit)
+            }
+          } />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <input
               name="price"
