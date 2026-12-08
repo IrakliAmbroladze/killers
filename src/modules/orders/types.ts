@@ -11,6 +11,8 @@ export interface Order {
   customer_id: string;
   address: string;
   payment_type_id: number;
+  quantity: number;
+  unit: string;
   items: string;
   price: number;
   provider_id: number;
