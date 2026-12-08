@@ -16,8 +16,8 @@ export const ItemsQuantity = ({ handleChange }: ItemsQuantityProps) => {
     handleChange({ quantity, unit: unitValue });
   }, [quantity, unitValue]);
   return (
-    <div>
-      <label>
+    <div className="flex gap-2.5">
+      <label className="flex gap-2.5 items-center">
         <span className="text-zinc-700 dark:text-zinc-300 ">რაოდენობა</span>
         <input
           type="number"
