@@ -32,7 +32,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
     handleSelectCustomer,
     handleCustomerBlur,
     updateItemsInput,
-    updateQuantity
+    updateQuantity,
   } = useNewOrderForm({
     formData,
     setFormData,
