@@ -7,6 +7,7 @@ import { User } from "@supabase/supabase-js";
 import Link from "next/link";
 import { newCustomerPathName } from "@/app/protected/orders/constants/ordersPathName";
 import { ItemsInput } from "./ItemsInput";
+import { ItemsQuantity } from "./ItemsQuantity";
 
 export const NewOrderForm = ({ user }: { user: User | null }) => {
   const initialData = {
@@ -25,12 +26,14 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
   const { searchResults, isOpen, searchCustomers, closeSearch } =
     useCustomerSearch();
   const {
+    isSubmitting,
     handleSubmit,
     handleChange,
     handleCustomerInput,
     handleSelectCustomer,
     handleCustomerBlur,
     updateItemsInput,
+    updateQuantity,
   } = useNewOrderForm({
     formData,
     setFormData,
@@ -39,6 +42,8 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
     closeSearch,
     initialData,
   });
+
+  const isSubmitBtnDisabled = isSubmitting;
 
   return (
     <div className="w-full max-w-2xl mx-auto bg-white dark:bg-zinc-900 shadow-xl rounded-2xl p-6 sm:p-8 border border-zinc-100 dark:border-zinc-800 transition-all">
@@ -135,16 +140,24 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
             </select>
           </div>
           <ItemsInput handleInputChange={updateItemsInput} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input
-              name="price"
-              type="number"
-              placeholder="Total Amount"
-              value={formData.price}
-              onChange={handleChange}
-              required
-              className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 placeholder:text-zinc-400 transition-all"
-            />
+          <ItemsQuantity
+            handleChange={updateQuantity}
+            quantity={formData.quantity || 0}
+            unit={formData.unit || ""}
+          />
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+            <div className="flex whitespace-nowrap items-center gap-2 dark:text-zinc-100 text-sm">
+              <span>საერთო ფასი</span>
+              <input
+                name="price"
+                type="number"
+                placeholder="Total Amount"
+                value={formData.price}
+                onChange={handleChange}
+                required
+                className="[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none w-full max-w-32  px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 placeholder:text-zinc-400 transition-all"
+              />
+            </div>
             <select
               name="provider_id"
               defaultValue={formData.provider_id}
@@ -175,8 +188,9 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
         </div>
 
         <button
+          disabled={isSubmitBtnDisabled}
           type="submit"
-          className="w-full py-3 px-4 bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 font-semibold text-sm rounded-xl active:scale-[0.98] transition-all shadow-md cursor-pointer"
+          className="w-full py-3 px-4 bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 font-semibold text-sm rounded-xl active:scale-[0.98] transition-all shadow-md cursor-pointer disabled:bg-zinc-200 disabled:text-zinc-400 disabled:hover:bg-zinc-200 disabled:active:scale-100 disabled:shadow-none disabled:cursor-not-allowed dark:disabled:bg-zinc-800 dark:disabled:text-zinc-500 dark:disabled:hover:bg-zinc-800"
         >
           Submit
         </button>

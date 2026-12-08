@@ -1,0 +1,48 @@
+type ItemsQuantityProps = {
+  quantity: number;
+  unit: string;
+  handleChange: ({
+    quantity,
+    unit,
+  }: {
+    quantity: number;
+    unit: string;
+  }) => void;
+};
+export const ItemsQuantity = ({
+  quantity,
+  unit,
+  handleChange,
+}: ItemsQuantityProps) => {
+  return (
+    <div className="flex gap-2.5">
+      <label className="flex gap-2.5 items-center">
+        <span className="text-zinc-700 dark:text-zinc-300 ">რაოდენობა</span>
+        <input
+          type="number"
+          placeholder="quantity"
+          value={quantity}
+          onChange={(e) =>
+            handleChange({ quantity: Number(e.target.value), unit })
+          }
+          className="[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg  w-16  "
+        />
+      </label>
+      <select
+        name="unit"
+        onChange={(e) => handleChange({ quantity, unit: e.target.value })}
+        value={unit}
+        required
+        className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg  w-32"
+      >
+        <option value="" disabled hidden>
+          ერთეული
+        </option>
+        <option>ცალი</option>
+        <option>კგ</option>
+        <option>გრამი</option>
+        <option>ლიტრი</option>
+      </select>
+    </div>
+  );
+};
