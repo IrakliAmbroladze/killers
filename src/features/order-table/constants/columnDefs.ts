@@ -98,6 +98,7 @@ export const getColumnDefs = (
     },
     {
       field: "quantity",
+      width: 100,
       editable: true,
       valueFormatter: (params) => {
         return params.value != null ? Number(params.value).toFixed(2) : "";
