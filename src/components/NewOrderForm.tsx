@@ -26,6 +26,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
   const { searchResults, isOpen, searchCustomers, closeSearch } =
     useCustomerSearch();
   const {
+    isSubmitting,
     handleSubmit,
     handleChange,
     handleCustomerInput,
@@ -42,7 +43,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
     initialData,
   });
 
-  const isSubmitBtnDisabled = true;
+  const isSubmitBtnDisabled = isSubmitting;
 
   return (
     <div className="w-full max-w-2xl mx-auto bg-white dark:bg-zinc-900 shadow-xl rounded-2xl p-6 sm:p-8 border border-zinc-100 dark:border-zinc-800 transition-all">

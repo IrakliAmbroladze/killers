@@ -1,5 +1,6 @@
 import { addOrders, fetchCustomers } from "@/lib";
 import { Order, Customer } from "@/types";
+import { useState } from "react";
 // import { insertOrder } from "@/lib";
 import { useDebouncedCallback } from "use-debounce";
 
@@ -18,6 +19,7 @@ export const useNewOrderForm = ({
   closeSearch: () => void;
   initialData: Partial<Order>;
 }) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
@@ -61,29 +63,34 @@ export const useNewOrderForm = ({
   const handleSubmit = async (
     e: React.FormEvent<HTMLFormElement | HTMLSelectElement>,
   ) => {
+    setIsSubmitting(true)
     e.preventDefault();
     if (!formData.customer_id) {
       alert("Please select a customer");
+      setIsSubmitting(false);
       return;
     }
     const res = await fetchCustomers(formData.customer_id, "exact");
     if (!res?.length) {
       alert("Customer does not exist");
+      setIsSubmitting(false);
       return;
     }
-    setFormData(initialData);
     try {
       const response = await addOrders([
         { ...formData, created_at: new Date().toISOString() },
       ]);
       if (response.status == "OK") {
         alert(response.message);
+        setFormData(initialData);
       } else {
         throw new Error(response.message);
       }
     } catch (error) {
       console.error("Error inserting orders", error);
       alert("❌ დაფიქსირდა შეცდომა შეკვეთის დამატებისას.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -102,5 +109,6 @@ export const useNewOrderForm = ({
     updateFormData,
     updateItemsInput,
     updateQuantity,
+    isSubmitting
   };
 };
