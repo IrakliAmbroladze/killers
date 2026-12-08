@@ -42,6 +42,8 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
     initialData,
   });
 
+  const isSubmitBtnDisabled = true;
+
   return (
     <div className="w-full max-w-2xl mx-auto bg-white dark:bg-zinc-900 shadow-xl rounded-2xl p-6 sm:p-8 border border-zinc-100 dark:border-zinc-800 transition-all">
       <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mb-6 pb-2 border-b border-zinc-100 dark:border-zinc-800">
@@ -181,8 +183,9 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
         </div>
 
         <button
+          disabled={isSubmitBtnDisabled}
           type="submit"
-          className="w-full py-3 px-4 bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 font-semibold text-sm rounded-xl active:scale-[0.98] transition-all shadow-md cursor-pointer"
+          className="w-full py-3 px-4 bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 font-semibold text-sm rounded-xl active:scale-[0.98] transition-all shadow-md cursor-pointer disabled:bg-zinc-200 disabled:text-zinc-400 disabled:hover:bg-zinc-200 disabled:active:scale-100 disabled:shadow-none disabled:cursor-not-allowed dark:disabled:bg-zinc-800 dark:disabled:text-zinc-500 dark:disabled:hover:bg-zinc-800"
         >
           Submit
         </button>
