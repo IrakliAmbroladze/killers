@@ -29,6 +29,8 @@ export const useNewOrderForm = ({
   const updateItemsInput = (value: string) =>
     setFormData((prev) => ({ ...prev, items: value }));
 
+  const updateQuantity = ({ quantity, unit }: { quantity: number, unit: string }) => setFormData((prev) => ({ ...prev, quantity, unit }));
+
   const debouncedSearch = useDebouncedCallback(async (value: string) => {
     if (!value.trim()) {
       setCustomer(null);
@@ -58,26 +60,26 @@ export const useNewOrderForm = ({
       alert("Please select a customer");
       return;
     }
-
-    const res = await fetchCustomers(formData.customer_id, "exact");
-    if (!res?.length) {
-      alert("Customer does not exist");
-      return;
-    }
-    setFormData(initialData);
-    try {
-      const response = await addOrders([
-        { ...formData, created_at: new Date().toISOString() },
-      ]);
-      if (response.status == "OK") {
-        alert(response.message);
-      } else {
-        throw new Error(response.message);
-      }
-    } catch (error) {
-      console.error("Error inserting orders", error);
-      alert("❌ დაფიქსირდა შეცდომა შეკვეთის დამატებისას.");
-    }
+    console.log({ formData })
+    // const res = await fetchCustomers(formData.customer_id, "exact");
+    // if (!res?.length) {
+    //   alert("Customer does not exist");
+    //   return;
+    // }
+    // setFormData(initialData);
+    // try {
+    //   const response = await addOrders([
+    //     { ...formData, created_at: new Date().toISOString() },
+    //   ]);
+    //   if (response.status == "OK") {
+    //     alert(response.message);
+    //   } else {
+    //     throw new Error(response.message);
+    //   }
+    // } catch (error) {
+    //   console.error("Error inserting orders", error);
+    //   alert("❌ დაფიქსირდა შეცდომა შეკვეთის დამატებისას.");
+    // }
   };
 
   const handleSelectCustomer = (cust: Customer) => {
@@ -94,5 +96,6 @@ export const useNewOrderForm = ({
     handleCustomerBlur,
     updateFormData,
     updateItemsInput,
+    updateQuantity
   };
 };
