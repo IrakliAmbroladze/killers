@@ -138,16 +138,19 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
           </div>
           <ItemsInput handleInputChange={updateItemsInput} />
           <ItemsQuantity handleChange={updateQuantity} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input
-              name="price"
-              type="number"
-              placeholder="Total Amount"
-              value={formData.price}
-              onChange={handleChange}
-              required
-              className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 placeholder:text-zinc-400 transition-all"
-            />
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+            <div className="flex whitespace-nowrap items-center gap-2 dark:text-zinc-100 text-sm">
+              <span>საერთო ფასი</span>
+              <input
+                name="price"
+                type="number"
+                placeholder="Total Amount"
+                value={formData.price}
+                onChange={handleChange}
+                required
+                className="[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none w-full max-w-32  px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 placeholder:text-zinc-400 transition-all"
+              />
+            </div>
             <select
               name="provider_id"
               defaultValue={formData.provider_id}

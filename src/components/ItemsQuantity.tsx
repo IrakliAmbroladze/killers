@@ -21,9 +21,10 @@ export const ItemsQuantity = ({ handleChange }: ItemsQuantityProps) => {
         <span className="text-zinc-700 dark:text-zinc-300 ">რაოდენობა</span>
         <input
           type="number"
+          placeholder="quantity"
           value={quantity}
           onChange={(e) => setQuantity(Number(e.target.value))}
-          className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg  w-16  "
+          className="[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg  w-16  "
         />
       </label>
       <select
