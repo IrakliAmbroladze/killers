@@ -140,7 +140,11 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
             </select>
           </div>
           <ItemsInput handleInputChange={updateItemsInput} />
-          <ItemsQuantity handleChange={updateQuantity} quantity={formData.quantity || 0} unit={formData.unit || ""} />
+          <ItemsQuantity
+            handleChange={updateQuantity}
+            quantity={formData.quantity || 0}
+            unit={formData.unit || ""}
+          />
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
             <div className="flex whitespace-nowrap items-center gap-2 dark:text-zinc-100 text-sm">
               <span>საერთო ფასი</span>

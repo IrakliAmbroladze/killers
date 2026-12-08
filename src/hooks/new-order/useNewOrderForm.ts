@@ -63,7 +63,7 @@ export const useNewOrderForm = ({
   const handleSubmit = async (
     e: React.FormEvent<HTMLFormElement | HTMLSelectElement>,
   ) => {
-    setIsSubmitting(true)
+    setIsSubmitting(true);
     e.preventDefault();
     if (!formData.customer_id) {
       alert("Please select a customer");
@@ -109,6 +109,6 @@ export const useNewOrderForm = ({
     updateFormData,
     updateItemsInput,
     updateQuantity,
-    isSubmitting
+    isSubmitting,
   };
 };
