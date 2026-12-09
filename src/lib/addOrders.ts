@@ -4,13 +4,13 @@ import { Order } from "@/types";
 import { revalidatePath } from "next/cache";
 
 type NewItem = { product_id: string; quantity: number; unit: string };
+type NewOrder = Partial<Order> & { items: NewItem[] };
 
-export const addOrders = async (order: Partial<Order>, items: NewItem[]) => {
+export const addOrders = async (newOrders: NewOrder[]) => {
   const supabase = await createClient();
 
-  const { error } = await supabase.rpc("add_order_with_items", {
-    p_order: order,
-    p_items: items,
+  const { error } = await supabase.rpc("add_orders_with_items", {
+    p_orders: newOrders,
   });
 
   if (error) {
