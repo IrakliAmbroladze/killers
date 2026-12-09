@@ -13,7 +13,7 @@ export interface Order {
   payment_type_id: number;
   quantity: number;
   unit: string;
-  items: string;
+  items: string[];
   price: number;
   provider_id: number;
   seller_id: string;

@@ -29,7 +29,7 @@ export const useNewOrderForm = ({
     setFormData((prev) => ({ ...prev, [key]: value }));
 
   const updateItemsInput = (value: string) =>
-    setFormData((prev) => ({ ...prev, items: value }));
+    setFormData((prev) => ({ ...prev, items: [value] }));
 
   const updateQuantity = ({
     quantity,
@@ -77,15 +77,16 @@ export const useNewOrderForm = ({
       return;
     }
     try {
-      const response = await addOrders([
-        { ...formData, created_at: new Date().toISOString() },
-      ]);
-      if (response.status == "OK") {
-        alert(response.message);
-        setFormData(initialData);
-      } else {
-        throw new Error(response.message);
-      }
+      console.log({ formData });
+      //   const response = await addOrders([
+      //     { ...formData, created_at: new Date().toISOString() },
+      //   ]);
+      //   if (response.status == "OK") {
+      //     alert(response.message);
+      //     setFormData(initialData);
+      //   } else {
+      //     throw new Error(response.message);
+      //   }
     } catch (error) {
       console.error("Error inserting orders", error);
       alert("❌ დაფიქსირდა შეცდომა შეკვეთის დამატებისას.");

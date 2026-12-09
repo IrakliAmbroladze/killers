@@ -24,7 +24,7 @@ export const createEditButton = () => {
         throw new Error("Order id is absent");
       }
 
-      const updatedOrder = normalizeOrder({ ...data, items: item });
+      const updatedOrder = normalizeOrder({ ...data, items: [item] });
 
       const { message, status } = await editOrder(updatedOrder, ordersPathName);
       if (status === "OK") {

@@ -14,7 +14,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
     customer_id: "",
     address: "",
     payment_type_id: 1,
-    items: "",
+    items: [""],
     price: 0,
     provider_id: 1,
     seller_id: user?.id,
