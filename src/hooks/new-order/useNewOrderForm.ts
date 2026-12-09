@@ -77,16 +77,15 @@ export const useNewOrderForm = ({
       return;
     }
     try {
-      console.log({ formData });
-      //   const response = await addOrders([
-      //     { ...formData, created_at: new Date().toISOString() },
-      //   ]);
-      //   if (response.status == "OK") {
-      //     alert(response.message);
-      //     setFormData(initialData);
-      //   } else {
-      //     throw new Error(response.message);
-      //   }
+      const response = await addOrders([
+        { ...formData, created_at: new Date().toISOString(), items: [{ product_id: '4862014218', quantity: 1, unit: 'კგ' }] },
+      ]);
+      if (response.status == "OK") {
+        alert(response.message);
+        setFormData(initialData);
+      } else {
+        throw new Error(response.message);
+      }
     } catch (error) {
       console.error("Error inserting orders", error);
       alert("❌ დაფიქსირდა შეცდომა შეკვეთის დამატებისას.");
