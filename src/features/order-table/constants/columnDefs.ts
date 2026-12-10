@@ -94,14 +94,14 @@ export const getColumnDefs = (
     {
       headerName: "items", field: "sale_items",
       editable: false,
-      // cellRenderer: Renderer.createEditButton(),
+      cellRenderer: Renderer.createEditButton(),
       valueGetter: (params) => {
         const value = params?.data?.sale_items.map(
           (item) => {
             return `${item.product_id.slice(-4)} ${item.products?.name} ${item.quantity}${item.unit}`
           }
         )
-        return value
+        return value.join(", ")
       }
     },
     {
