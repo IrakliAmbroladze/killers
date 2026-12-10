@@ -101,7 +101,7 @@ export const getColumnDefs = (
             return `${item.product_id.slice(-4)} ${item.products?.name} ${item.quantity}${item.unit}`
           }
         )
-        return value.join(", ")
+        return value?.join(", ")
       }
     },
     {

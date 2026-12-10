@@ -44,5 +44,5 @@ export interface OrderExtended extends Order {
   payment_types: PaymentType;
   providers: Provider;
   employees: Employee;
-  sale_items: SaleItems;
+  sale_items: SaleItems[];
 }

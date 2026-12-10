@@ -1,44 +1,45 @@
-import { Order, OrderExtended } from "@/modules/orders/types";
+import { OrderExtended } from "@/modules/orders/types";
 
 export const normalizeAgGridRowForCopy = (
   row: OrderExtended,
   date = new Date().toISOString(),
 ) => {
   const {
-    id,
-    customers,
-    employees,
-    payment_types,
-    providers,
-    delivery_date,
-    technician,
-    document,
-    plan_time,
-    approve,
+    id: _id,
+    customers: _customers,
+    employees: _employees,
+    payment_types: _paymentTypes,
+    providers: _providers,
+    delivery_date: _deliveryDate,
+    technician: _technician,
+    document: _document,
+    plan_time: _planTime,
+    approve: _approve,
+    items: _oldItems,
+    sale_items,
     ...plainOrder
-  } = row as OrderExtended;
+  } = row;
   console.log(
-    "removed ",
-    id,
-    customers,
-    employees,
-    payment_types,
-    providers,
-    delivery_date,
-    technician,
-    document,
-    plan_time,
-    approve,
-    "for preparing order to be copied",
-  );
+    _id,
+    _customers,
+    _employees,
+    _paymentTypes,
+    _providers,
+    _deliveryDate,
+    _technician,
+    _document,
+    _planTime,
+    _approve,
+    _oldItems,
 
-  const newOrder: Omit<
-    Order,
-    "id" | "delivery_date" | "technician" | "document" | "plan_time" | "approve"
-  > & { id: string } = {
+  )
+  return {
     ...plainOrder,
-    id: crypto.randomUUID(),
     created_at: date,
+    items: sale_items.map(({ product_id, quantity, unit }) => ({
+      product_id,
+      quantity,
+      unit,
+    })),
   };
-  return newOrder;
 };
