@@ -78,7 +78,11 @@ export const useNewOrderForm = ({
     }
     try {
       const response = await addOrders([
-        { ...formData, created_at: new Date().toISOString(), items: [{ product_id: '4862014218', quantity: 1, unit: 'კგ' }] },
+        {
+          ...formData,
+          created_at: new Date().toISOString(),
+          items: [{ product_id: "4862014218", quantity: 1, unit: "კგ" }],
+        },
       ]);
       if (response.status == "OK") {
         alert(response.message);

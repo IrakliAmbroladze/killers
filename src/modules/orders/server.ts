@@ -44,7 +44,8 @@ export const getOrders = async ({
         customers (id, name, description, contractor, source, source_comment),
         payment_types (id, name),
         providers (id, name),
-        employees (id, display_name, role_id)
+        employees (id, display_name, role_id),
+        sale_items (id, product_id, quantity, unit, products (name))
         `,
       )
       .gte("created_at", fromDate)
