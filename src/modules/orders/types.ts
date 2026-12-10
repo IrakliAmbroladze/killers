@@ -5,7 +5,7 @@ import { Employee } from "@/types/Employee";
 import { PaymentType } from "@/types/PaymentType";
 import { Provider } from "@/types/Provider";
 
-type SaleItems = {
+export type SaleItems = {
   id: string;
   product_id: string;
   quantity: number;
