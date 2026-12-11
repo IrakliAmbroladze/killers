@@ -8,7 +8,8 @@ import { normalizeOrder } from "../utils/normalize";
 import { editOrder } from "@/lib";
 import { useRouter } from "next/navigation";
 import { ordersPathName } from "@/modules/orders/constants";
-import { SaleItems } from "@/modules/sale_items";
+import { getSaleItemsAction } from "@/modules/sale_items/actions";
+import { SaleItem } from "@/modules/sale_items";
 
 export const createEditButton = () => {
   return function ViewButton(props: ICellRendererParams<OrderExtended>) {
@@ -17,6 +18,7 @@ export const createEditButton = () => {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const value = props?.value ?? "";
     const [item, setItem] = useState("");
+    const [saleItems, setSaleItems] = useState<SaleItem[]>([])
     const disableSaveBtn = !item.length || isLoading;
     const handleSave = async () => {
       setIsLoading(true);
@@ -39,18 +41,21 @@ export const createEditButton = () => {
 
     return (
       <>
-        <button
-          className="cursor-pointer"
-          onClick={() => {
-            console.log("start fetching")
-            setIsModalOpen(true);
-          }}
-        >
+        <button className="cursor-pointer" onClick={async () => {
+          setIsModalOpen(true)
+          setSaleItems(await getSaleItemsAction(props.data!.id))
+
+        }}>
           <MdEdit />
         </button>
         <span>{value}</span>
         <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-          <SaleItems orderId="Some id" />
+          {/* <SaleItems orderId="Some id" /> */}
+          <ul>
+            {saleItems.map((i) => (
+              <li key={i.id}>{i.products.name}: {i.quantity} {i.unit}</li>
+            ))}
+          </ul>
           <ItemsInput
             handleInputChange={(value: string) => {
               setItem(value);
