@@ -8,6 +8,7 @@ import { normalizeOrder } from "../utils/normalize";
 import { editOrder } from "@/lib";
 import { useRouter } from "next/navigation";
 import { ordersPathName } from "@/modules/orders/constants";
+import { SaleItems } from "@/modules/sale_items";
 
 export const createEditButton = () => {
   return function ViewButton(props: ICellRendererParams<OrderExtended>) {
@@ -41,6 +42,7 @@ export const createEditButton = () => {
         <button
           className="cursor-pointer"
           onClick={() => {
+            console.log("start fetching")
             setIsModalOpen(true);
           }}
         >
@@ -48,6 +50,7 @@ export const createEditButton = () => {
         </button>
         <span>{value}</span>
         <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+          <SaleItems />
           <ItemsInput
             handleInputChange={(value: string) => {
               setItem(value);
