@@ -50,7 +50,7 @@ export const createEditButton = () => {
         </button>
         <span>{value}</span>
         <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-          <SaleItems />
+          <SaleItems orderId="Some id" />
           <ItemsInput
             handleInputChange={(value: string) => {
               setItem(value);
