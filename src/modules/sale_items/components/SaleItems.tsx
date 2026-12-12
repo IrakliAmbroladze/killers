@@ -1,15 +1,22 @@
-// components/SaleItems.tsx  (no "use server", it's a Server Component by default)
-import { fetchSaleItems } from "../backend"
+"use client"
 
-export async function SaleItems({ orderId }: { orderId: string }) {
-  const saleItems = await fetchSaleItems(orderId)
+import { Suspense, useEffect, useState } from "react"
+import { SaleItemsList } from "./SaleItemsList"
+import { SaleItem } from "../types"
+import { getSaleItemsAction } from "../actions"
+
+export const SaleItems = ({ orderId }: { orderId: string }) => {
+  const [promise, setPromise] = useState<Promise<SaleItem[]> | null>(null)
+  useEffect(() => {
+    setPromise(getSaleItemsAction(orderId))
+  }, [orderId])
   return (
-    <ul>
-      {saleItems.map((item) => (
-        <li key={item.id}>
-          {item.products.name}: {item.quantity} {item.unit}
-        </li>
-      ))}
-    </ul>
+    <div>
+      {promise && (
+        <Suspense fallback={<p>Loading...</p>}>
+          <SaleItemsList promise={promise} />
+        </Suspense>
+      )}
+    </div>
   )
 }

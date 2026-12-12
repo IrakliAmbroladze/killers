@@ -2,13 +2,13 @@ import type { ICellRendererParams } from "ag-grid-community";
 import { MdEdit } from "react-icons/md";
 import { OrderExtended } from "@/types";
 import Modal from "@/components/ui/modal";
-import { Suspense, useState } from "react";
+import { useState } from "react";
 import { ItemsInput } from "@/components/ItemsInput";
 import { normalizeOrder } from "../utils/normalize";
 import { editOrder } from "@/lib";
 import { useRouter } from "next/navigation";
 import { ordersPathName } from "@/modules/orders/constants";
-import { getSaleItemsAction, SaleItem, SaleItemsList } from "@/modules/sale_items";
+import { SaleItems } from "@/modules/sale_items";
 
 export const createEditButton = () => {
   return function ViewButton(props: ICellRendererParams<OrderExtended>) {
@@ -17,7 +17,6 @@ export const createEditButton = () => {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const value = props?.value ?? "";
     const [item, setItem] = useState("");
-    const [promise, setPromise] = useState<Promise<SaleItem[]> | null>(null)
     const disableSaveBtn = !item.length || isLoading;
     const handleSave = async () => {
       setIsLoading(true);
@@ -42,18 +41,12 @@ export const createEditButton = () => {
       <>
         <button className="cursor-pointer" onClick={() => {
           setIsModalOpen(true)
-          setPromise(getSaleItemsAction(props.data!.id))
         }}>
           <MdEdit />
         </button>
         <span>{value}</span>
         <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-          {/* <SaleItems orderId="Some id" /> */}
-          {promise && (
-            <Suspense fallback={<p>Loading...</p>}>
-              <SaleItemsList promise={promise} />
-            </Suspense>
-          )}
+          <SaleItems orderId={props.data!.id} />
           <ItemsInput
             handleInputChange={(value: string) => {
               setItem(value);
