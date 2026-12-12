@@ -1,10 +1,12 @@
 "use client"
-import { use } from "react"
+import { use, useState } from "react"
 import type { SaleItem } from "../types"
+import { SaleItemsFields } from "./SaleItemsFields"
 
 export function SaleItemsList({ promise }: { promise: Promise<SaleItem[]> }) {
-  const items = use(promise)
-  return <ul>{items.map((i) => <li key={i.id}>
-    {i.products.name}: {i.quantity} {i.unit}
-  </li>)}</ul>
+  const [items, setItems] = useState<SaleItem[]>(use(promise))
+  const handleChange = (newItems: SaleItem[]) => {
+    setItems(newItems)
+  }
+  return <SaleItemsFields items={items} onChange={handleChange} />
 }
