@@ -1,2 +1,3 @@
-// index.ts  (client-safe public API: types only)
-export type { SaleItem } from "./types.ts"
+export { SaleItemsList } from "./components/SaleItemsList"
+export type { SaleItem } from "./types"
+export { getSaleItemsAction } from "./actions"
