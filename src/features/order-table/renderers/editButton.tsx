@@ -8,7 +8,7 @@ import { normalizeOrder } from "../utils/normalize";
 import { editOrder } from "@/lib";
 import { useRouter } from "next/navigation";
 import { ordersPathName } from "@/modules/orders/constants";
-import { SaleItems } from "@/modules/sale_items";
+import { SaleItem, SaleItems } from "@/modules/sale_items";
 
 export const createEditButton = () => {
   return function ViewButton(props: ICellRendererParams<OrderExtended>) {
@@ -36,6 +36,9 @@ export const createEditButton = () => {
       }
       alert(message);
     };
+    const handleItemsChange = (newItems: SaleItem[]) => {
+      console.log("my", newItems)
+    }
 
     return (
       <>
@@ -46,7 +49,7 @@ export const createEditButton = () => {
         </button>
         <span>{value}</span>
         <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-          <SaleItems orderId={props.data!.id} />
+          <SaleItems orderId={props.data!.id} onChangeAction={handleItemsChange} />
           <ItemsInput
             handleInputChange={(value: string) => {
               setItem(value);

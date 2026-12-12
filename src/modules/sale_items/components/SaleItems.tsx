@@ -5,7 +5,7 @@ import { SaleItemsList } from "./SaleItemsList"
 import { SaleItem } from "../types"
 import { getSaleItemsAction } from "../actions"
 
-export const SaleItems = ({ orderId }: { orderId: string }) => {
+export const SaleItems = ({ orderId, onChangeAction }: { orderId: string; onChangeAction: (newItems: SaleItem[]) => void }) => {
   const [promise, setPromise] = useState<Promise<SaleItem[]> | null>(null)
   useEffect(() => {
     setPromise(getSaleItemsAction(orderId))
@@ -14,7 +14,7 @@ export const SaleItems = ({ orderId }: { orderId: string }) => {
     <div>
       {promise && (
         <Suspense fallback={<p>Loading...</p>}>
-          <SaleItemsList promise={promise} />
+          <SaleItemsList promise={promise} onChangeAction={onChangeAction} />
         </Suspense>
       )}
     </div>
