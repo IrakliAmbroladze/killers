@@ -3,12 +3,12 @@ import type { SaleItem } from "../types"
 
 type Props = {
   items: SaleItem[]
-  onChange: (items: SaleItem[]) => void
+  onChangeAction: (items: SaleItem[]) => void
 }
 
-export function SaleItemsFields({ items, onChange }: Props) {
+export function SaleItemsFields({ items, onChangeAction }: Props) {
   const updateQuantity = (id: string, quantity: number) =>
-    onChange(items.map((i) => (i.id === id ? { ...i, quantity } : i)))
+    onChangeAction(items.map((i) => (i.id === id ? { ...i, quantity } : i)))
 
   return (
     <ul>
