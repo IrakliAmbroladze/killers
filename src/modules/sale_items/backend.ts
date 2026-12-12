@@ -1,4 +1,3 @@
-// backend.ts  (the only file that talks to Supabase; table/column names are my guess)
 import "server-only"
 import { createClient } from "@/utils/supabase/server"
 import { SaleItem } from "./types"
