@@ -14,15 +14,20 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
     onChangeAction(items.map((i) => (i.id === id ? { ...i, unit } : i)));
 
   return (
-    <ul className="flex flex-col gap-2.5">
+    <ul>
       {items.map((i) => (
-        <li key={i.id} className="flex gap-2 items-center justify-between">
-          <div className="whitespace-nowrap">{i.products.name}</div>
+        <li
+          key={i.id}
+          className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-2.5 items-center place-items-end my-2.5 border-b border-dashed p-1.5 "
+        >
+          <div className="justify-self-start min-w-0 w-full">
+            <p className="overflow-auto">{i.products.name}</p>
+          </div>
           <input
             type="number"
             value={i.quantity}
             onChange={(e) => updateQuantity(i.id, Number(e.target.value))}
-            className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg  w-32"
+            className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg  w-18"
           />
           <select
             name="unit"
