@@ -8,4 +8,9 @@ export {
   acceptanceFormData,
   DONE_AREAS,
 } from "./acceptance";
-export { itemsService, itemsProduct } from "./items";
+export {
+  itemsService,
+  itemsProduct,
+  serviceItems,
+  productItems,
+} from "./items";

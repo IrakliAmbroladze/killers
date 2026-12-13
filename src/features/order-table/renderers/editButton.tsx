@@ -3,7 +3,6 @@ import { MdEdit } from "react-icons/md";
 import { OrderExtended } from "@/types";
 import Modal from "@/components/ui/modal";
 import { useState } from "react";
-import { ItemsInput } from "@/components/ItemsInput";
 import {
   SaleItem,
   SaleItems,
@@ -18,9 +17,8 @@ export const createEditButton = () => {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const value = props?.value ?? "";
-    const [item, setItem] = useState("");
-    const disableSaveBtn = !item.length || isLoading;
     const [changedItems, setChangedItems] = useState<SaleItem[] | null>(null);
+    const disableSaveBtn = !changedItems || isLoading;
     const handleItemsSave = async () => {
       if (!changedItems) return;
       setIsLoading(true);
@@ -30,7 +28,6 @@ export const createEditButton = () => {
       router.refresh();
     };
     const handleItemsChange = (newItems: SaleItem[]) => {
-      console.log("new items", newItems);
       setChangedItems(newItems);
     };
 
@@ -39,6 +36,7 @@ export const createEditButton = () => {
         <button
           className="cursor-pointer"
           onClick={() => {
+            setChangedItems(null);
             setIsModalOpen(true);
           }}
         >
@@ -47,11 +45,6 @@ export const createEditButton = () => {
         <span>{value}</span>
         <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
           <SaleItems orderId={orderId} onChangeAction={handleItemsChange} />
-          <ItemsInput
-            handleInputChange={(value: string) => {
-              setItem(value);
-            }}
-          />
           <div className="flex justify-center m-2">
             <button
               disabled={disableSaveBtn}

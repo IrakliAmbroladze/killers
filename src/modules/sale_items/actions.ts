@@ -1,5 +1,5 @@
 "use server";
-import { fetchSaleItems, updateSaleItems } from "./backend";
+import { fetchProduct, fetchSaleItems, updateSaleItems } from "./backend";
 import { SaleItem } from "./types";
 
 export const getSaleItemsAction = async (orderId: string) =>
@@ -10,4 +10,9 @@ export const updateSaleItemsAction = async (
 ) => {
   if (!items) return;
   updateSaleItems(orderId, items);
+};
+
+export const getProductAction = async (productId: string) => {
+  if (!productId) return;
+  return await fetchProduct(productId);
 };

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { itemsService, itemsProduct } from "@/constants";
+import { serviceItems, productItems } from "@/constants";
 import { PenLine } from "lucide-react";
+import { Product } from "@/modules/sale_items";
 
 type ItemsInputProps = {
   handleInputChange: (value: string) => void;
@@ -11,7 +12,7 @@ export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
   const [isItemsDropdown, setIsItemsDropdown] = useState(true);
   const itemsRef = useRef<HTMLInputElement | null>(null);
   const [newItem, setNewItem] = useState<"service" | "product">("service");
-  const [items, setItems] = useState<string[]>([]);
+  const [items, setItems] = useState<Product[]>([]);
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
@@ -20,9 +21,9 @@ export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
   };
   useEffect(() => {
     if (newItem === "service") {
-      setItems(itemsService);
+      setItems(serviceItems);
     } else {
-      setItems(itemsProduct);
+      setItems(productItems);
     }
   }, [newItem]);
   useEffect(() => {
@@ -44,8 +45,8 @@ export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
             items
           </option>
           {items.map((item) => (
-            <option key={item} value={item}>
-              {item}
+            <option key={item.id} value={item.id}>
+              {item.name}
             </option>
           ))}
         </select>
