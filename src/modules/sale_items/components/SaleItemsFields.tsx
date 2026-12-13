@@ -5,6 +5,7 @@ import { ItemsInput } from "@/components/ItemsInput";
 import { useSaleItemsFields } from "../hooks";
 import { ProductField } from "./ProductField";
 import { QuantityField } from "./QuantityField";
+import { UnitField } from "./UnitField";
 
 type Props = {
   items: SaleItem[];
@@ -38,21 +39,10 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
                 updateItem(i.id, { quantity: Number(value) })
               }
             />
-            <select
-              name="unit"
-              onChange={(e) => updateItem(i.id, { unit: e.target.value })}
+            <UnitField
               value={i.unit}
-              required
-              className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg  w-32"
-            >
-              <option value="" disabled hidden>
-                ერთეული
-              </option>
-              <option>ცალი</option>
-              <option>კგ</option>
-              <option>გრამი</option>
-              <option>ლიტრი</option>
-            </select>
+              handleChange={(value) => updateItem(i.id, { unit: value })}
+            />
           </li>
         ))}
       </ul>
