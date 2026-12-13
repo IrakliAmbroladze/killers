@@ -1,4 +1,5 @@
 "use client";
+import { MdEdit } from "react-icons/md";
 import type { SaleItem } from "../types";
 
 type Props = {
@@ -20,10 +21,18 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
           key={i.id}
           className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-2.5 items-center place-items-end my-2.5 border-b border-dashed p-1.5 "
         >
-          <div className="justify-self-start min-w-0 w-full">
+          <div className="justify-self-start min-w-0 w-full flex justify-between">
             <p className="overflow-auto text-sm">
               {i.products.id.slice(-4)}: {i.products.name}
             </p>
+            <button
+              className="cursor-pointer"
+              onClick={() => {
+                console.log("clicked on product");
+              }}
+            >
+              <MdEdit />
+            </button>
           </div>
           <input
             type="number"
