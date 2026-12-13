@@ -4,41 +4,48 @@ import { OrderExtended } from "@/types";
 import Modal from "@/components/ui/modal";
 import { useState } from "react";
 import { ItemsInput } from "@/components/ItemsInput";
-import { SaleItem, SaleItems, updateSaleItemsAction } from "@/modules/sale_items";
+import {
+  SaleItem,
+  SaleItems,
+  updateSaleItemsAction,
+} from "@/modules/sale_items";
 import { useRouter } from "next/navigation";
 
 export const createEditButton = () => {
   return function ViewButton(props: ICellRendererParams<OrderExtended>) {
     const router = useRouter();
-    const orderId = props.data!.id
+    const orderId = props.data!.id;
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const value = props?.value ?? "";
     const [item, setItem] = useState("");
     const disableSaveBtn = !item.length || isLoading;
-    const [changedItems, setChangedItems] = useState<SaleItem[] | null>(null)
+    const [changedItems, setChangedItems] = useState<SaleItem[] | null>(null);
     const handleItemsSave = async () => {
-      if (!changedItems) return
-      setIsLoading(true)
+      if (!changedItems) return;
+      setIsLoading(true);
       await updateSaleItemsAction(orderId, changedItems);
-      setIsLoading(false)
-      setIsModalOpen(false)
-      router.refresh()
-    }
+      setIsLoading(false);
+      setIsModalOpen(false);
+      router.refresh();
+    };
     const handleItemsChange = (newItems: SaleItem[]) => {
-      setChangedItems(newItems)
-    }
+      setChangedItems(newItems);
+    };
 
     return (
       <>
-        <button className="cursor-pointer" onClick={() => {
-          setIsModalOpen(true)
-        }}>
+        <button
+          className="cursor-pointer"
+          onClick={() => {
+            setIsModalOpen(true);
+          }}
+        >
           <MdEdit />
         </button>
         <span>{value}</span>
         <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-          <SaleItems orderId={props.data!.id} onChangeAction={handleItemsChange} />
+          <SaleItems orderId={orderId} onChangeAction={handleItemsChange} />
           <ItemsInput
             handleInputChange={(value: string) => {
               setItem(value);

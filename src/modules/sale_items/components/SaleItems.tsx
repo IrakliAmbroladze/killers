@@ -1,15 +1,21 @@
-"use client"
+"use client";
 
-import { Suspense, useEffect, useState } from "react"
-import { SaleItemsList } from "./SaleItemsList"
-import { SaleItem } from "../types"
-import { getSaleItemsAction } from "../actions"
+import { Suspense, useEffect, useState } from "react";
+import { SaleItemsList } from "./SaleItemsList";
+import { SaleItem } from "../types";
+import { getSaleItemsAction } from "../actions";
 
-export const SaleItems = ({ orderId, onChangeAction }: { orderId: string; onChangeAction: (newItems: SaleItem[]) => void }) => {
-  const [promise, setPromise] = useState<Promise<SaleItem[]> | null>(null)
+export const SaleItems = ({
+  orderId,
+  onChangeAction,
+}: {
+  orderId: string;
+  onChangeAction: (newItems: SaleItem[]) => void;
+}) => {
+  const [promise, setPromise] = useState<Promise<SaleItem[]> | null>(null);
   useEffect(() => {
-    setPromise(getSaleItemsAction(orderId))
-  }, [orderId])
+    setPromise(getSaleItemsAction(orderId));
+  }, [orderId]);
   return (
     <div>
       {promise && (
@@ -18,5 +24,5 @@ export const SaleItems = ({ orderId, onChangeAction }: { orderId: string; onChan
         </Suspense>
       )}
     </div>
-  )
-}
+  );
+};

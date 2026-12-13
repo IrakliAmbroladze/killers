@@ -1,15 +1,19 @@
-"use client"
-import { use, useState } from "react"
-import type { SaleItem } from "../types"
-import { SaleItemsFields } from "./SaleItemsFields"
+"use client";
+import { use, useState } from "react";
+import type { SaleItem } from "../types";
+import { SaleItemsFields } from "./SaleItemsFields";
 
-export function SaleItemsList({ promise, onChangeAction }: {
-  promise: Promise<SaleItem[]>; onChangeAction: (items: SaleItem[]) => void
+export function SaleItemsList({
+  promise,
+  onChangeAction,
+}: {
+  promise: Promise<SaleItem[]>;
+  onChangeAction: (items: SaleItem[]) => void;
 }) {
-  const [items, setItems] = useState<SaleItem[]>(use(promise))
+  const [items, setItems] = useState<SaleItem[]>(use(promise));
   const handleChange = (newItems: SaleItem[]) => {
-    setItems(newItems)
-    onChangeAction(newItems)
-  }
-  return <SaleItemsFields items={items} onChangeAction={handleChange} />
+    setItems(newItems);
+    onChangeAction(newItems);
+  };
+  return <SaleItemsFields items={items} onChangeAction={handleChange} />;
 }

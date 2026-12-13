@@ -31,8 +31,7 @@ export const normalizeAgGridRowForCopy = (
     _planTime,
     _approve,
     _oldItems,
-
-  )
+  );
   return {
     ...plainOrder,
     created_at: date,
