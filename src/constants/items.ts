@@ -1,3 +1,5 @@
+import { Product } from "@/modules/sale_items";
+
 export const itemsService = [
   "4862014197",
   "4862014218",
@@ -38,4 +40,15 @@ export const itemsProduct = [
   "თაგვის დამჭერი წებოვანი ფირფიტა 4104",
   "მწერების დამჭერი წებოვანი ფირფიტა 4005",
   "მღრღნელების დამჭერი კონტეინერი 4106",
+];
+
+export const serviceItems: Product[] = [
+  { id: "4862014401", name: "დეზინსექცია, დერატიზაცია" },
+  { id: "4862014402", name: "დეზინფექცია" },
+  { id: "4862014403", name: "დერატიზაცია" },
+];
+export const productItems: Product[] = [
+  { id: "4862014197", name: "ხელის აპარატი" },
+  { id: "4862014218", name: "რატიმორი ბლოკი" },
+  { id: "4862014110", name: "ვირთხის ხაფანგი" },
 ];
