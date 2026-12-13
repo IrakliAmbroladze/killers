@@ -14,17 +14,16 @@ export async function fetchSaleItems(orderId: string): Promise<SaleItem[]> {
 
 export async function updateSaleItems(
   orderId: string,
-  items: Pick<SaleItem, "id" | "quantity">[],
+  items: Pick<SaleItem, "id" | "quantity" | "unit">[],
 ): Promise<void> {
   const supabase = await createClient();
   const results = await Promise.all(
-    items.map(
-      ({ id, quantity }) =>
-        supabase
-          .from("sale_items")
-          .update({ quantity })
-          .eq("id", id)
-          .eq("order_id", orderId), // an item from another order can't be touched
+    items.map(({ id, quantity, unit }) =>
+      supabase
+        .from("sale_items")
+        .update({ quantity, unit })
+        .eq("id", id)
+        .eq("order_id", orderId),
     ),
   );
   const failed = results.find((r) => r.error);

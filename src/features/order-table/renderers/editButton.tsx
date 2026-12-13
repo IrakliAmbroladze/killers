@@ -30,6 +30,7 @@ export const createEditButton = () => {
       router.refresh();
     };
     const handleItemsChange = (newItems: SaleItem[]) => {
+      console.log("new items", newItems);
       setChangedItems(newItems);
     };
 
