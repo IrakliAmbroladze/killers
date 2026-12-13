@@ -1,9 +1,10 @@
 "use client";
 import { MdEdit } from "react-icons/md";
-import type { SaleItem } from "../types";
+import type { Product, SaleItem } from "../types";
 import { useState } from "react";
 import Modal from "@/components/ui/modal";
 import { ItemsInput } from "@/components/ItemsInput";
+import { getProductAction } from "../actions";
 
 type Props = {
   items: SaleItem[];
@@ -11,7 +12,15 @@ type Props = {
 };
 
 export function SaleItemsFields({ items, onChangeAction }: Props) {
-  const [editProduct, setEditProduct] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+
+  const updateProduct = (id: string, product: Product): void => {
+    onChangeAction(
+      items.map((i) =>
+        i.id === id ? { ...i, product_id: product.id, products: product } : i,
+      ),
+    );
+  };
   const updateQuantity = (id: string, quantity: number) =>
     onChangeAction(items.map((i) => (i.id === id ? { ...i, quantity } : i)));
 
@@ -28,12 +37,12 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
           >
             <div className="justify-self-start min-w-0 w-full flex justify-between">
               <p className="overflow-auto text-sm">
-                {i.products.id.slice(-4)}: {i.products.name}
+                {i.product_id.slice(-4)}: {i.products.name}
               </p>
               <button
                 className="cursor-pointer"
                 onClick={() => {
-                  setEditProduct(true);
+                  setEditingId(i.id);
                 }}
               >
                 <MdEdit />
@@ -63,13 +72,16 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
           </li>
         ))}
       </ul>
-      <Modal isOpen={editProduct} onClose={() => setEditProduct(false)}>
+      <Modal isOpen={editingId !== null} onClose={() => setEditingId(null)}>
         <ItemsInput
-          handleInputChange={(value: string) => {
-            console.log(value);
+          handleInputChange={async (productId) => {
+            const product: Product | undefined =
+              await getProductAction(productId);
+            if (!product || !editingId) return;
+            updateProduct(editingId, product);
+            setEditingId(null);
           }}
         />
-        <div>edit product</div>
       </Modal>
     </>
   );

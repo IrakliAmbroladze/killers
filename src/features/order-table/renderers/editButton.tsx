@@ -36,6 +36,7 @@ export const createEditButton = () => {
         <button
           className="cursor-pointer"
           onClick={() => {
+            setChangedItems(null);
             setIsModalOpen(true);
           }}
         >
