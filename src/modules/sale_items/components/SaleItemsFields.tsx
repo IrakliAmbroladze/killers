@@ -21,7 +21,9 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
           className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-2.5 items-center place-items-end my-2.5 border-b border-dashed p-1.5 "
         >
           <div className="justify-self-start min-w-0 w-full">
-            <p className="overflow-auto">{i.products.name}</p>
+            <p className="overflow-auto text-sm">
+              {i.products.id.slice(-4)}: {i.products.name}
+            </p>
           </div>
           <input
             type="number"
