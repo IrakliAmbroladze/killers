@@ -1,10 +1,10 @@
 "use client";
-import { MdEdit } from "react-icons/md";
-import type { Product, SaleItem } from "../types";
-import { useState } from "react";
+import type { SaleItem } from "../types";
 import Modal from "@/components/ui/modal";
 import { ItemsInput } from "@/components/ItemsInput";
-import { getProductAction } from "../actions";
+import { useSaleItemsFields } from "../hooks";
+import { ProductField } from "./ProductField";
+import { QuantityField } from "./QuantityField";
 
 type Props = {
   items: SaleItem[];
@@ -12,21 +12,11 @@ type Props = {
 };
 
 export function SaleItemsFields({ items, onChangeAction }: Props) {
-  const [editingId, setEditingId] = useState<string | null>(null);
-
-  const updateProduct = (id: string, product: Product): void => {
-    onChangeAction(
-      items.map((i) =>
-        i.id === id ? { ...i, product_id: product.id, products: product } : i,
-      ),
-    );
-  };
-  const updateQuantity = (id: string, quantity: number) =>
-    onChangeAction(items.map((i) => (i.id === id ? { ...i, quantity } : i)));
-
-  const updateUnit = (id: string, unit: string) =>
-    onChangeAction(items.map((i) => (i.id === id ? { ...i, unit } : i)));
-
+  const { handleProductChange, updateItem, editingId, setEditingId } =
+    useSaleItemsFields({
+      items,
+      onChangeAction,
+    });
   return (
     <>
       <ul>
@@ -35,28 +25,22 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
             key={i.id}
             className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-2.5 items-center place-items-end my-2.5 border-b border-dashed p-1.5 "
           >
-            <div className="justify-self-start min-w-0 w-full flex justify-between">
-              <p className="overflow-auto text-sm">
-                {i.product_id.slice(-4)}: {i.products.name}
-              </p>
-              <button
-                className="cursor-pointer"
-                onClick={() => {
-                  setEditingId(i.id);
-                }}
-              >
-                <MdEdit />
-              </button>
-            </div>
-            <input
-              type="number"
+            <ProductField
+              sku={i.product_id.slice(-4)}
+              name={i.products.name}
+              handleEditBtnClick={() => {
+                setEditingId(i.id);
+              }}
+            />
+            <QuantityField
               value={i.quantity}
-              onChange={(e) => updateQuantity(i.id, Number(e.target.value))}
-              className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg  w-18"
+              handleChange={(value) =>
+                updateItem(i.id, { quantity: Number(value) })
+              }
             />
             <select
               name="unit"
-              onChange={(e) => updateUnit(i.id, e.target.value)}
+              onChange={(e) => updateItem(i.id, { unit: e.target.value })}
               value={i.unit}
               required
               className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg  w-32"
@@ -73,15 +57,7 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
         ))}
       </ul>
       <Modal isOpen={editingId !== null} onClose={() => setEditingId(null)}>
-        <ItemsInput
-          handleInputChange={async (productId) => {
-            const product: Product | undefined =
-              await getProductAction(productId);
-            if (!product || !editingId) return;
-            updateProduct(editingId, product);
-            setEditingId(null);
-          }}
-        />
+        <ItemsInput handleInputChange={handleProductChange} />
       </Modal>
     </>
   );
