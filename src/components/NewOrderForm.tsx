@@ -6,8 +6,8 @@ import { CustomerSearchModal } from "./CustomerSearchModal";
 import { User } from "@supabase/supabase-js";
 import Link from "next/link";
 import { newCustomerPathName } from "@/app/protected/orders/constants/ordersPathName";
-import { ItemsInput } from "./ItemsInput";
 import { ItemsQuantity } from "./ItemsQuantity";
+import { ItemsInput } from "@/modules/item_input";
 
 export const NewOrderForm = ({ user }: { user: User | null }) => {
   const initialData = {

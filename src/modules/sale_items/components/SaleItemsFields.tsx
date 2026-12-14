@@ -1,11 +1,11 @@
 "use client";
 import type { SaleItem } from "../types";
 import Modal from "@/components/ui/modal";
-import { ItemsInput } from "@/components/ItemsInput";
 import { useSaleItemsFields } from "../hooks";
 import { ProductField } from "./ProductField";
 import { QuantityField } from "./QuantityField";
 import { UnitField } from "./UnitField";
+import { ItemsInput } from "@/modules/item_input";
 
 type Props = {
   items: SaleItem[];
