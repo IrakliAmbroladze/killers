@@ -1,0 +1,9 @@
+import "server-only";
+import { createClient } from "@/utils/supabase/server";
+
+export const fetchProducts = async () => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("products").select("*");
+  if (error) throw error;
+  return data;
+};

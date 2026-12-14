@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { serviceItems, productItems } from "@/constants";
 import { PenLine } from "lucide-react";
 import { Product } from "@/modules/sale_items";
+import { getProducts } from "../actions";
 
 type ItemsInputProps = {
   handleInputChange: (value: string) => void;
@@ -19,6 +20,12 @@ export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
     handleInputChange(e.target.value);
     setInputValue(e.target.value);
   };
+  useEffect(() => {
+    const getData = async () => {
+      console.log(await getProducts());
+    };
+    getData();
+  }, [newItem]);
   useEffect(() => {
     if (newItem === "service") {
       setItems(serviceItems);
