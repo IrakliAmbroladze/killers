@@ -22,7 +22,9 @@ export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
   };
   useEffect(() => {
     const getData = async () => {
-      console.log(await getProducts());
+      console.log("service", await getProducts("service"));
+      console.log("product", await getProducts("product"));
+      console.log("all", await getProducts());
     };
     getData();
   }, [newItem]);
