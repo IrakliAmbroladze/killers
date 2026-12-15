@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { serviceItems, productItems } from "@/constants";
+import { serviceItems } from "@/constants";
 import { PenLine } from "lucide-react";
 import { Product } from "@/modules/sale_items";
 import { getProducts } from "../actions";
@@ -9,6 +9,7 @@ type ItemsInputProps = {
 };
 
 export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
+  const [productItems, setProductItems] = useState<Product[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [isItemsDropdown, setIsItemsDropdown] = useState(true);
   const itemsRef = useRef<HTMLInputElement | null>(null);
@@ -22,9 +23,7 @@ export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
   };
   useEffect(() => {
     const getData = async () => {
-      console.log("service", await getProducts("service"));
-      console.log("product", await getProducts("product"));
-      console.log("all", await getProducts());
+      setProductItems(await getProducts("product"));
     };
     getData();
   }, [newItem]);
@@ -34,7 +33,7 @@ export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
     } else {
       setItems(productItems);
     }
-  }, [newItem]);
+  }, [newItem, productItems]);
   useEffect(() => {
     if (!isItemsDropdown) {
       itemsRef.current?.focus();
@@ -55,7 +54,7 @@ export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
           </option>
           {items.map((item) => (
             <option key={item.id} value={item.id}>
-              {item.name}
+              {item.id.slice(-4)}: {item.name}
             </option>
           ))}
         </select>

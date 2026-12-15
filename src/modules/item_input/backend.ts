@@ -4,17 +4,16 @@ import { createClient } from "@/utils/supabase/server";
 export const fetchProducts = async (category?: string) => {
   const supabase = await createClient();
 
-  const select = category
-    ? "*, product_categories!inner(categories!inner(name))"
-    : "*";
-
-  let query = supabase.from("products").select(select);
-
   if (category) {
-    query = query.eq("product_categories.categories.name", category);
+    const { data, error } = await supabase
+      .from("products")
+      .select("*, product_categories!inner(categories!inner(name))")
+      .eq("product_categories.categories.name", category);
+    if (error) throw error;
+    return data;
   }
 
-  const { data, error } = await query;
+  const { data, error } = await supabase.from("products").select("*");
   if (error) throw error;
   return data;
 };

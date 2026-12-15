@@ -83,7 +83,7 @@ export const useNewOrderForm = ({
           created_at: new Date().toISOString(),
           items: [
             { product_id: "4862014218", quantity: 1, unit: "ლიტრი" },
-            { product_id: "4862014197", quantity: 2, unit: "ცალი" },
+            { product_id: "4862014140", quantity: 2, unit: "ცალი" },
           ],
         },
       ]);
