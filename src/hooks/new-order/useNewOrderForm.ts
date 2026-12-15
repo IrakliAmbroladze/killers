@@ -77,14 +77,16 @@ export const useNewOrderForm = ({
       return;
     }
     try {
+      if (!formData.items) return;
       const response = await addOrders([
         {
           ...formData,
           created_at: new Date().toISOString(),
-          items: [
-            { product_id: "4862014218", quantity: 1, unit: "ლიტრი" },
-            { product_id: "4862014140", quantity: 2, unit: "ცალი" },
-          ],
+          items: formData.items.map((item) => ({
+            product_id: item,
+            quantity: 1,
+            unit: "ცალი",
+          })),
         },
       ]);
       if (response.status == "OK") {
