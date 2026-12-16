@@ -47,8 +47,3 @@ export const serviceItems: Product[] = [
   { id: "4862014402", name: "დეზინფექცია" },
   { id: "4862014403", name: "დერატიზაცია" },
 ];
-export const productItems: Product[] = [
-  { id: "4862014197", name: "ხელის აპარატი" },
-  { id: "4862014218", name: "რატიმორი ბლოკი" },
-  { id: "4862014110", name: "ვირთხის ხაფანგი" },
-];
