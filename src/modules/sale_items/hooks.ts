@@ -10,6 +10,7 @@ type Props = {
 export const useSaleItemsFields = ({ items, onChangeAction }: Props) => {
   const [editingId, setEditingId] = useState<string | null>(null);
   const handleProductChange = async (productId: string) => {
+    console.log({ productId });
     const product: Product | undefined = await getProductAction(productId);
     if (!product || !editingId) return;
     updateItem(editingId, {

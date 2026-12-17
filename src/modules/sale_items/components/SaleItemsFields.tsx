@@ -1,6 +1,6 @@
 "use client";
 import type { SaleItem } from "../types";
-import Modal from "@/components/ui/modal";
+// import Modal from "@/components/ui/modal";
 import { useSaleItemsFields } from "../hooks";
 import { ProductField } from "./ProductField";
 import { QuantityField } from "./QuantityField";
@@ -26,13 +26,17 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
             key={i.id}
             className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-2.5 items-center place-items-end my-2.5 border-b border-dashed p-1.5 "
           >
-            <ProductField
-              sku={i.product_id.slice(-4)}
-              name={i.products.name}
-              handleEditBtnClick={() => {
-                setEditingId(i.id);
-              }}
-            />
+            {editingId === i.id ? (
+              <ItemsInput handleInputChange={handleProductChange} />
+            ) : (
+              <ProductField
+                sku={i.product_id.slice(-4)}
+                name={i.products.name}
+                handleEditBtnClick={() => {
+                  setEditingId(i.id);
+                }}
+              />
+            )}
             <QuantityField
               value={i.quantity}
               handleChange={(value) =>
@@ -46,9 +50,10 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
           </li>
         ))}
       </ul>
-      <Modal isOpen={editingId !== null} onClose={() => setEditingId(null)}>
-        <ItemsInput handleInputChange={handleProductChange} />
-      </Modal>
+      <button>add new sale item</button>
+      {/* <Modal isOpen={editingId !== null} onClose={() => setEditingId(null)}> */}
+      {/*   <ItemsInput handleInputChange={handleProductChange} /> */}
+      {/* </Modal> */}
     </>
   );
 }
