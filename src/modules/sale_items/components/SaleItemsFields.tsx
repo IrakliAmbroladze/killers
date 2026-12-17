@@ -11,6 +11,7 @@ import { ListItem } from "./ListItem";
 type Props = {
   items: SaleItem[];
   onChangeAction: (items: SaleItem[]) => void;
+  orderId: string;
 };
 
 export function SaleItemsFields({ items, onChangeAction }: Props) {
@@ -21,6 +22,22 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
       items,
       onChangeAction,
     });
+  const handleClick = () => {
+    onChangeAction([
+      ...items,
+      {
+        id: crypto.randomUUID(),
+        product_id: "4862014110",
+        products: {
+          id: "4862014110",
+          name: "ვირთხის ხაფანგი",
+        },
+        quantity: 2,
+        unit: "ცალი",
+      },
+    ]);
+  };
+  console.log({ items });
   return (
     <>
       <ul>
@@ -82,6 +99,7 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
       >
         add new sale item
       </button>
+      <button onClick={handleClick}>second btn</button>
     </>
   );
 }

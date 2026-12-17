@@ -6,7 +6,9 @@ import { SaleItemsFields } from "./SaleItemsFields";
 export function SaleItemsList({
   promise,
   onChangeAction,
+  orderId,
 }: {
+  orderId: string;
   promise: Promise<SaleItem[]>;
   onChangeAction: (items: SaleItem[]) => void;
 }) {
@@ -15,5 +17,11 @@ export function SaleItemsList({
     setItems(newItems);
     onChangeAction(newItems);
   };
-  return <SaleItemsFields items={items} onChangeAction={handleChange} />;
+  return (
+    <SaleItemsFields
+      items={items}
+      onChangeAction={handleChange}
+      orderId={orderId}
+    />
+  );
 }
