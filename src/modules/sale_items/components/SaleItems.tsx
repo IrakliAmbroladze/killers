@@ -20,7 +20,11 @@ export const SaleItems = ({
     <div>
       {promise && (
         <Suspense fallback={<p>Loading...</p>}>
-          <SaleItemsList promise={promise} onChangeAction={onChangeAction} />
+          <SaleItemsList
+            promise={promise}
+            onChangeAction={onChangeAction}
+            orderId={orderId}
+          />
         </Suspense>
       )}
     </div>

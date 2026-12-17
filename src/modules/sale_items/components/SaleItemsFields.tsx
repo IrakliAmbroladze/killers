@@ -1,38 +1,71 @@
 "use client";
 import type { SaleItem } from "../types";
-import Modal from "@/components/ui/modal";
 import { useSaleItemsFields } from "../hooks";
 import { ProductField } from "./ProductField";
 import { QuantityField } from "./QuantityField";
 import { UnitField } from "./UnitField";
 import { ItemsInput } from "@/modules/item_input";
+import { useState } from "react";
+import { ListItem } from "./ListItem";
 
 type Props = {
   items: SaleItem[];
   onChangeAction: (items: SaleItem[]) => void;
+  orderId: string;
 };
 
 export function SaleItemsFields({ items, onChangeAction }: Props) {
+  const [newItems, setNewItems] = useState<SaleItem[]>([]);
+  const [counter, setCounter] = useState(0);
   const { handleProductChange, updateItem, editingId, setEditingId } =
     useSaleItemsFields({
       items,
       onChangeAction,
     });
+  const handleClick = () => {
+    onChangeAction([
+      ...items,
+      {
+        id: crypto.randomUUID(),
+        product_id: "4862014110",
+        products: {
+          id: "4862014110",
+          name: "ვირთხის ხაფანგი",
+        },
+        quantity: 2,
+        unit: "ცალი",
+      },
+    ]);
+  };
+  console.log({ items });
   return (
     <>
       <ul>
         {items.map((i) => (
-          <li
+          <ListItem
             key={i.id}
+            {...{ i, editingId, setEditingId, handleProductChange, updateItem }}
+          />
+        ))}
+        {newItems.map((i, index) => (
+          <li
+            key={index}
             className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-2.5 items-center place-items-end my-2.5 border-b border-dashed p-1.5 "
           >
-            <ProductField
-              sku={i.product_id.slice(-4)}
-              name={i.products.name}
-              handleEditBtnClick={() => {
-                setEditingId(i.id);
-              }}
-            />
+            {editingId === i.id ? (
+              <>
+                <ItemsInput handleInputChange={handleProductChange} />
+                <button onClick={() => setEditingId(null)}>დაბრუნება</button>
+              </>
+            ) : (
+              <ProductField
+                sku={i.product_id.slice(-4)}
+                name={i.products.name}
+                handleEditBtnClick={() => {
+                  setEditingId(i.id);
+                }}
+              />
+            )}
             <QuantityField
               value={i.quantity}
               handleChange={(value) =>
@@ -46,9 +79,27 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
           </li>
         ))}
       </ul>
-      <Modal isOpen={editingId !== null} onClose={() => setEditingId(null)}>
-        <ItemsInput handleInputChange={handleProductChange} />
-      </Modal>
+      <button
+        onClick={() => {
+          setNewItems((prev) => [
+            ...prev,
+            {
+              id: String(counter),
+              product_id: "123",
+              products: {
+                id: "4862014184",
+                name: "თაგვის/ვირთხის მრგვალი ხაფანგი",
+              },
+              quantity: 2,
+              unit: "ცალი",
+            },
+          ]);
+          setCounter((prev) => prev++);
+        }}
+      >
+        add new sale item
+      </button>
+      <button onClick={handleClick}>second btn</button>
     </>
   );
 }
