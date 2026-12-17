@@ -20,12 +20,12 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
       ...items,
       {
         id: crypto.randomUUID(),
-        product_id: "4862014110",
+        product_id: "4862014502",
         products: {
-          id: "4862014110",
-          name: "ვირთხის ხაფანგი",
+          id: "4862014502",
+          name: "დეზინსექცია",
         },
-        quantity: 2,
+        quantity: 1,
         unit: "ცალი",
       },
     ]);

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { PenLine } from "lucide-react";
 import { Product } from "@/modules/sale_items";
 import { getProducts } from "../actions";
 
@@ -70,27 +69,18 @@ export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
           className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 placeholder:text-zinc-400 transition-all"
         />
       )}
-      <div className="flex items-center gap-2 w-full">
-        <button
-          type="button"
-          onClick={() => {
-            handleInputChange("");
-            setInputValue("");
-            setIsItemsDropdown(true);
-            setNewItem((prev) => (prev === "service" ? "product" : "service"));
-          }}
-          className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg transition-all active:scale-95 cursor-pointer min-w-28 flex-1"
-        >
-          {newItem === "service" ? "სერვისი" : "პროდუქტი"}
-        </button>
-        <button
-          type="button"
-          onClick={() => setIsItemsDropdown(false)}
-          className="px-4 py-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg transition-all active:scale-95 cursor-pointer"
-        >
-          <PenLine size={16} />
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={() => {
+          handleInputChange("");
+          setInputValue("");
+          setIsItemsDropdown(true);
+          setNewItem((prev) => (prev === "service" ? "product" : "service"));
+        }}
+        className="p-2.5 text-xs font-semibold whitespace-nowrap bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 rounded-lg transition-all active:scale-95 cursor-pointer "
+      >
+        {newItem === "service" ? "სერვისი" : "პროდუქტი"}
+      </button>
     </div>
   );
 };
