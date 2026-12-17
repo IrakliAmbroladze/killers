@@ -10,11 +10,16 @@ type Props = {
 };
 
 export function SaleItemsFields({ items, onChangeAction }: Props) {
-  const { handleProductChange, updateItem, editingId, setEditingId } =
-    useSaleItemsFields({
-      items,
-      onChangeAction,
-    });
+  const {
+    deleteItem,
+    handleProductChange,
+    updateItem,
+    editingId,
+    setEditingId,
+  } = useSaleItemsFields({
+    items,
+    onChangeAction,
+  });
   const handleClick = () => {
     onChangeAction([
       ...items,
@@ -37,11 +42,23 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
         {items.map((i) => (
           <ListItem
             key={i.id}
-            {...{ i, editingId, setEditingId, handleProductChange, updateItem }}
+            {...{
+              i,
+              editingId,
+              setEditingId,
+              handleProductChange,
+              updateItem,
+              deleteItem,
+            }}
           />
         ))}
       </ul>
-      <button onClick={handleClick}>add new sale item</button>
+      <button
+        className="cursor-pointer hover:underline text-sm "
+        onClick={handleClick}
+      >
+        + დამატება
+      </button>
     </>
   );
 }

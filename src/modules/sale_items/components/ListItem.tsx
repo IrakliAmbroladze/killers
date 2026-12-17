@@ -3,6 +3,7 @@ import { SaleItem } from "../types";
 import { ProductField } from "./ProductField";
 import { QuantityField } from "./QuantityField";
 import { UnitField } from "./UnitField";
+import { IoTrashBinOutline } from "react-icons/io5";
 
 export const ListItem = ({
   i,
@@ -10,17 +11,19 @@ export const ListItem = ({
   setEditingId,
   handleProductChange,
   updateItem,
+  deleteItem,
 }: {
   i: SaleItem;
   editingId: string | null;
   setEditingId: (id: string | null) => void;
   handleProductChange: (id: string) => void;
   updateItem: (id: string, updates: Partial<SaleItem>) => void;
+  deleteItem: (id: string) => void;
 }) => {
   return (
-    <li className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-2.5 items-center place-items-end my-2.5 border-b border-dashed p-1.5 ">
+    <li className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto_auto] gap-2.5 items-center place-items-end my-2.5 border-b border-dashed p-1.5 ">
       {editingId === i.id ? (
-        <div className="flex gap-2">
+        <div className="flex gap-2 justify-self-start">
           <button onClick={() => setEditingId(null)}>x</button>
           <ItemsInput handleInputChange={handleProductChange} />
         </div>
@@ -41,6 +44,9 @@ export const ListItem = ({
         value={i.unit}
         handleChange={(value) => updateItem(i.id, { unit: value })}
       />
+      <button className="cursor-pointer" onClick={() => deleteItem(i.id)}>
+        <IoTrashBinOutline />
+      </button>
     </li>
   );
 };

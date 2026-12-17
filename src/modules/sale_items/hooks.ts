@@ -26,5 +26,15 @@ export const useSaleItemsFields = ({ items, onChangeAction }: Props) => {
     );
   };
 
-  return { handleProductChange, updateItem, editingId, setEditingId };
+  const deleteItem = (id: string) => {
+    onChangeAction(items.filter((item: SaleItem) => item.id !== id));
+  };
+
+  return {
+    deleteItem,
+    handleProductChange,
+    updateItem,
+    editingId,
+    setEditingId,
+  };
 };
