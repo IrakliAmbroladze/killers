@@ -47,7 +47,7 @@ const OrderModal = () => {
         <div>მის: {order.address}</div>
         <div>საკონტაქტო: {order.phone}</div>
         <div>გადახდა: {order.payment_types.name}</div>
-        <div>პროცედურა: {order.items}</div>
+        <div>პროცედურა: {order.items.map((item) => item.products?.name)}</div>
         <div>შემსრულებელი: {order.providers.name}</div>
         <div>თანხა: {order.price}</div>
 
