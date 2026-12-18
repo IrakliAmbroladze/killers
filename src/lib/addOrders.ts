@@ -7,7 +7,6 @@ type NewItem = { product_id: string; quantity: number; unit: string };
 type NewOrder = Omit<Partial<Order>, "items"> & { items: NewItem[] };
 
 export const addOrders = async (newOrders: NewOrder[]) => {
-
   const supabase = await createClient();
 
   const { error } = await supabase.rpc("add_orders_with_items", {
