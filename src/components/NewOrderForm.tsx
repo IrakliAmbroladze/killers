@@ -11,7 +11,7 @@ import { ItemsInput } from "@/modules/item_input";
 import { SaleItems } from "@/modules/sale_items";
 
 export const NewOrderForm = ({ user }: { user: User | null }) => {
-  const orderId = "563ce0c0-a97f-4496-a449-7215fd5dd548";
+  const orderId = "";
   const initialData = {
     customer_id: "",
     address: "",
@@ -144,8 +144,8 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
           <ItemsInput handleInputChange={updateItemsInput} />
           <SaleItems
             orderId={orderId}
-            onChangeAction={() => {
-              console.log("on change");
+            onChangeAction={(items) => {
+              console.log("on change: ", items);
             }}
           />
           <ItemsQuantity

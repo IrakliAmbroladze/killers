@@ -14,7 +14,7 @@ export const SaleItems = ({
 }) => {
   const [promise, setPromise] = useState<Promise<SaleItem[]> | null>(null);
   useEffect(() => {
-    setPromise(getSaleItemsAction(orderId));
+    setPromise(getSaleItemsAction(orderId) ?? null);
   }, [orderId]);
   return (
     <div className="dark:text-white">

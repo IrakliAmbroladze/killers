@@ -3,6 +3,7 @@ import { createClient } from "@/utils/supabase/server";
 import { SaleItem } from "./types";
 
 export async function fetchSaleItems(orderId: string): Promise<SaleItem[]> {
+  if (!orderId) return [];
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("sale_items")

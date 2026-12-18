@@ -35,7 +35,6 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
       },
     ]);
   };
-  console.log({ items });
   return (
     <>
       <ul>
