@@ -8,8 +8,10 @@ import Link from "next/link";
 import { newCustomerPathName } from "@/app/protected/orders/constants/ordersPathName";
 import { ItemsQuantity } from "./ItemsQuantity";
 import { ItemsInput } from "@/modules/item_input";
+import { SaleItems } from "@/modules/sale_items";
 
 export const NewOrderForm = ({ user }: { user: User | null }) => {
+  const orderId = "563ce0c0-a97f-4496-a449-7215fd5dd548";
   const initialData = {
     customer_id: "",
     address: "",
@@ -140,6 +142,12 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
             </select>
           </div>
           <ItemsInput handleInputChange={updateItemsInput} />
+          <SaleItems
+            orderId={orderId}
+            onChangeAction={() => {
+              console.log("on change");
+            }}
+          />
           <ItemsQuantity
             handleChange={updateQuantity}
             quantity={formData.quantity || 0}

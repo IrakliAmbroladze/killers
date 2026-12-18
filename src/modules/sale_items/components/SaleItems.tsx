@@ -17,7 +17,7 @@ export const SaleItems = ({
     setPromise(getSaleItemsAction(orderId));
   }, [orderId]);
   return (
-    <div>
+    <div className="dark:text-white">
       {promise && (
         <Suspense fallback={<p>Loading...</p>}>
           <SaleItemsList

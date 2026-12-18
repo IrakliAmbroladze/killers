@@ -78,6 +78,7 @@ export const useNewOrderForm = ({
     }
     try {
       if (!formData.items) return;
+      console.log({ formData });
       const response = await addOrders([
         {
           ...formData,
