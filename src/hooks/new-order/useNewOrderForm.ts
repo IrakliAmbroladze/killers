@@ -1,4 +1,5 @@
 import { addOrders, fetchCustomers } from "@/lib";
+import { SaleItem } from "@/modules/sale_items";
 import { Order, Customer } from "@/types";
 import { useState } from "react";
 // import { insertOrder } from "@/lib";
@@ -28,8 +29,8 @@ export const useNewOrderForm = ({
   const updateFormData = (key: string, value: string) =>
     setFormData((prev) => ({ ...prev, [key]: value }));
 
-  const updateItemsInput = (value: string) =>
-    setFormData((prev) => ({ ...prev, items: value }));
+  const updateItemsInput = (saleItems: SaleItem[]) =>
+    setFormData((prev) => ({ ...prev, items: saleItems }));
 
   const updateQuantity = ({
     quantity,
@@ -77,8 +78,14 @@ export const useNewOrderForm = ({
       return;
     }
     try {
+      if (!formData.items) return;
+      console.log({ formData });
       const response = await addOrders([
-        { ...formData, created_at: new Date().toISOString() },
+        {
+          ...formData,
+          created_at: new Date().toISOString(),
+          items: [...formData.items],
+        },
       ]);
       if (response.status == "OK") {
         alert(response.message);

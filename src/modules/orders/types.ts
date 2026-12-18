@@ -5,6 +5,16 @@ import { Employee } from "@/types/Employee";
 import { PaymentType } from "@/types/PaymentType";
 import { Provider } from "@/types/Provider";
 
+export type SaleItems = {
+  id: string;
+  product_id: string;
+  quantity: number;
+  unit: string;
+  products: {
+    name: string;
+  } | null;
+};
+
 export interface Order {
   id: string;
   created_at: string;
@@ -13,7 +23,7 @@ export interface Order {
   payment_type_id: number;
   quantity: number;
   unit: string;
-  items: string;
+  items: SaleItems[];
   price: number;
   provider_id: number;
   seller_id: string;
@@ -34,4 +44,5 @@ export interface OrderExtended extends Order {
   payment_types: PaymentType;
   providers: Provider;
   employees: Employee;
+  sale_items: SaleItems[];
 }
