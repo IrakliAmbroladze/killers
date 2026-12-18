@@ -35,7 +35,6 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
       },
     ]);
   };
-  console.log({ items });
   return (
     <>
       <ul>
@@ -56,6 +55,7 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
       <button
         className="cursor-pointer hover:underline text-sm "
         onClick={handleClick}
+        type="button"
       >
         + დამატება
       </button>

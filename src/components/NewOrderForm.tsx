@@ -6,15 +6,15 @@ import { CustomerSearchModal } from "./CustomerSearchModal";
 import { User } from "@supabase/supabase-js";
 import Link from "next/link";
 import { newCustomerPathName } from "@/app/protected/orders/constants/ordersPathName";
-import { ItemsQuantity } from "./ItemsQuantity";
-import { ItemsInput } from "@/modules/item_input";
+import { SaleItems } from "@/modules/sale_items";
 
 export const NewOrderForm = ({ user }: { user: User | null }) => {
+  const orderId = "";
   const initialData = {
     customer_id: "",
     address: "",
     payment_type_id: 1,
-    items: [""],
+    items: [],
     price: 0,
     provider_id: 1,
     seller_id: user?.id,
@@ -33,7 +33,6 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
     handleSelectCustomer,
     handleCustomerBlur,
     updateItemsInput,
-    updateQuantity,
   } = useNewOrderForm({
     formData,
     setFormData,
@@ -139,12 +138,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
               <option value="2">ხელზე</option>
             </select>
           </div>
-          <ItemsInput handleInputChange={updateItemsInput} />
-          <ItemsQuantity
-            handleChange={updateQuantity}
-            quantity={formData.quantity || 0}
-            unit={formData.unit || ""}
-          />
+          <SaleItems orderId={orderId} onChangeAction={updateItemsInput} />
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
             <div className="flex whitespace-nowrap items-center gap-2 dark:text-zinc-100 text-sm">
               <span>საერთო ფასი</span>
