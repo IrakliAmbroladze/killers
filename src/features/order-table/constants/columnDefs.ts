@@ -104,6 +104,14 @@ export const getColumnDefs = (
       },
     },
     {
+      field: "order_tags",
+      width: 120,
+      cellEditor: "agSelectCellEditor",
+      cellEditorParams: {
+        values: ["არაგეგმიური", "followup", "ზეგანაკვეთური"],
+      },
+    },
+    {
       field: "quantity",
       width: 100,
       editable: true,

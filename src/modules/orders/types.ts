@@ -24,6 +24,7 @@ export interface Order {
   quantity: number;
   unit: string;
   items: SaleItems[];
+  order_tags: number | null;
   price: number;
   provider_id: number;
   seller_id: string;
