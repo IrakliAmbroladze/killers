@@ -3,7 +3,7 @@ import type { Order, OrderExtended } from "@/modules/orders/types";
 
 export function normalizeOrder(order: Partial<OrderExtended>): Partial<Order> {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { customers, payment_types, providers, employees, sale_items, ...rest } = order;
+  const { customers, payment_types, providers, employees, sale_items, order_tags, ...rest } = order;
 
   return {
     ...rest,

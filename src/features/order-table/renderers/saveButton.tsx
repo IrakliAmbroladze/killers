@@ -12,6 +12,7 @@ export const SaveButton = (props: ICellRendererParams<OrderExtended>) => {
   const router = useRouter();
   const handleSave = async () => {
     const data = props.node.data;
+    console.log({ data });
     if (!data?.id) {
       throw new Error("Order id is absent");
     }
