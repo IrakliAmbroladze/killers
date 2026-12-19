@@ -104,7 +104,8 @@ export const getColumnDefs = (
       },
     },
     {
-      field: "order_tags",
+      headerName: "tag",
+      field: "order_tags.name",
       width: 120,
       cellEditor: "agSelectCellEditor",
       cellEditorParams: {

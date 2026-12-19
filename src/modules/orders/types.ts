@@ -15,6 +15,11 @@ export type SaleItems = {
   } | null;
 };
 
+export type OrderTag = {
+  id: number;
+  name: string;
+};
+
 export interface Order {
   id: string;
   created_at: string;
@@ -24,7 +29,7 @@ export interface Order {
   quantity: number;
   unit: string;
   items: SaleItems[];
-  order_tags: number | null;
+  order_tag_id: number | null;
   price: number;
   provider_id: number;
   seller_id: string;
@@ -46,4 +51,5 @@ export interface OrderExtended extends Order {
   providers: Provider;
   employees: Employee;
   sale_items: SaleItems[];
+  order_tags: OrderTag;
 }
