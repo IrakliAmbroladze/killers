@@ -6,5 +6,6 @@ export const writePlannedInDeliveryDate = (order: Sheets_Invoice) => {
     newOrderContent = { ...order, delivery_date: "planned" };
   } else if (order.delivery_date === "planned") {
     newOrderContent = { ...order, delivery_date: "" };
+    console.log(newOrderContent);
   }
 };
