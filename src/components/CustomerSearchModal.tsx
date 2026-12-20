@@ -10,7 +10,7 @@ export const CustomerSearchModal: React.FC<Props> = ({ results, onSelect }) => {
   if (!results.length) return null;
 
   return (
-    <div className="absolute bg-white shadow-lg border rounded w-64 max-h-60 overflow-y-auto z-50">
+    <div className="absolute bg-white shadow-lg border rounded w-64 max-h-60 overflow-y-auto z-50 top-14">
       {results.map((customer) => (
         <div
           key={customer.id}

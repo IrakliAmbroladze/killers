@@ -5,7 +5,6 @@ export const fetchCustomers = async (
   mode: "exact" | "search" = "search",
 ): Promise<Customer[] | null> => {
   try {
-    console.log("start of fetchCustomers");
 
     const res = await fetch(
       `/api/orders/fetchCustomers?id=${encodeURIComponent(id)}&mode=${mode}`,
