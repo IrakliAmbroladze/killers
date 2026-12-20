@@ -24,7 +24,10 @@ export const useNewOrderForm = ({
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    setFormData((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value === "" ? null : e.target.value,
+    }));
   };
   const updateFormData = (key: string, value: string) =>
     setFormData((prev) => ({ ...prev, [key]: value }));

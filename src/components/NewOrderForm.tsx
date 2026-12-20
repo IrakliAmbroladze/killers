@@ -17,6 +17,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
     items: [],
     price: 0,
     provider_id: 1,
+    order_tag_id: null,
     seller_id: user?.id,
     delivery_date: null,
   };
@@ -139,7 +140,21 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
             </select>
           </div>
           <SaleItems orderId={orderId} onChangeAction={updateItemsInput} />
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+            <label className="flex gap-2 items-center">
+              <span className="text-sm dark:text-zinc-100">tag:</span>
+              <select
+                name="order_tag_id"
+                defaultValue={formData.order_tag_id ?? ""}
+                onChange={handleChange}
+                className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 transition-all cursor-pointer max-w-40"
+              >
+                <option value=""></option>
+                <option value="1">არაგეგმიური</option>
+                <option value="2">followup</option>
+                <option value="3">ზეგანაკვეთური</option>
+              </select>
+            </label>
             <div className="flex whitespace-nowrap items-center gap-2 dark:text-zinc-100 text-sm">
               <span>საერთო ფასი</span>
               <input
