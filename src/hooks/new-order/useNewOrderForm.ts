@@ -22,7 +22,9 @@ export const useNewOrderForm = ({
 }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >,
   ) => {
     setFormData((prev) => ({
       ...prev,

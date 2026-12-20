@@ -20,6 +20,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
     order_tag_id: null,
     seller_id: user?.id,
     delivery_date: null,
+    comment: "",
   };
 
   const [formData, setFormData] = useState<Partial<Order>>(initialData);
@@ -44,7 +45,6 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
   });
 
   const isSubmitBtnDisabled = isSubmitting || !formData.items?.length;
-
   return (
     <div className="w-full max-w-2xl mx-auto bg-white dark:bg-zinc-900 shadow-xl rounded-2xl p-6 sm:p-8 border border-zinc-100 dark:border-zinc-800 transition-all">
       <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mb-6 pb-2 border-b border-zinc-100 dark:border-zinc-800">
@@ -188,6 +188,13 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
               <option value="2">405140217 LTD KILLER</option>
             </select>
           </div>
+          <textarea
+            placeholder="კომენტარი"
+            className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 placeholder:text-zinc-400 transition-all"
+            name="comment"
+            value={formData.comment}
+            onChange={handleChange}
+          />
         </div>
 
         <button
