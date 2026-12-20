@@ -112,17 +112,18 @@ export const getColumnDefs = (
     },
     {
       headerName: "tag",
-      field: "order_tags.name",
+      field: "order_tag_id",
+      filterValueGetter: (p) => {
+        const id = p.data?.order_tag_id;
+        return id == null ? "" : (tagNameById.get(id) ?? "");
+      },
       width: 120,
       editable: true,
       cellEditor: "agSelectCellEditor",
       cellEditorParams: {
-        values: [null, ...tags.map((t) => t.name)],
+        values: [null, ...tags.map((t) => t.id)],
       },
-      // cellEditorParams: {
-      //   values: [null, ...tags.map((t) => t.id)],
-      // },
-      // valueFormatter: (p) => tagNameById.get(p.value) ?? "",
+      valueFormatter: (p) => tagNameById.get(p.value) ?? "",
     },
     {
       field: "quantity",
