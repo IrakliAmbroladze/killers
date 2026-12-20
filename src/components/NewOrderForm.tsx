@@ -17,8 +17,10 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
     items: [],
     price: 0,
     provider_id: 1,
+    order_tag_id: null,
     seller_id: user?.id,
     delivery_date: null,
+    comment: "",
   };
 
   const [formData, setFormData] = useState<Partial<Order>>(initialData);
@@ -42,8 +44,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
     initialData,
   });
 
-  const isSubmitBtnDisabled = isSubmitting;
-
+  const isSubmitBtnDisabled = isSubmitting || !formData.items?.length;
   return (
     <div className="w-full max-w-2xl mx-auto bg-white dark:bg-zinc-900 shadow-xl rounded-2xl p-6 sm:p-8 border border-zinc-100 dark:border-zinc-800 transition-all">
       <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mb-6 pb-2 border-b border-zinc-100 dark:border-zinc-800">
@@ -52,7 +53,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="space-y-4">
-          <div className="relative">
+          <div className="relative grid grid-cols-1 xl:grid-cols-2 gap-4">
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <input
                 type="text"
@@ -64,29 +65,29 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
                 className="flex-1 px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 placeholder:text-zinc-400 transition-all"
                 value={formData.customer_id ?? ""}
               />
-              <div className="text-sm font-medium text-zinc-700 dark:text-zinc-300 min-h-[38px] flex items-center">
-                {formData.customer_id ? (
-                  customer ? (
-                    <span className="inline-flex items-center px-3 py-1 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-lg text-xs font-semibold">
-                      {customer.name}
-                    </span>
-                  ) : (
-                    <div className="flex items-center gap-2 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 p-2 rounded-lg text-xs">
-                      <span className="text-amber-800 dark:text-amber-300">
-                        მომხმარებელი არ არსებობს
-                      </span>
-                      <Link
-                        href={newCustomerPathName}
-                        className="bg-blue-600 hover:bg-blue-700 text-white font-medium active:scale-95 px-3 py-1.5 rounded-md transition-all shadow-sm"
-                      >
-                        დაამატე ახალი
-                      </Link>
-                    </div>
-                  )
+            </div>
+            <div className="text-sm font-medium text-zinc-700 dark:text-zinc-300 min-h-[38px] flex items-center">
+              {formData.customer_id ? (
+                customer ? (
+                  <span className="inline-flex items-center px-3 py-1 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-lg text-xs font-semibold">
+                    {customer.name}
+                  </span>
                 ) : (
-                  ""
-                )}
-              </div>
+                  <div className="flex items-center gap-2 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 p-2 rounded-lg text-xs">
+                    <span className="text-amber-800 dark:text-amber-300">
+                      მომხმარებელი არ არსებობს
+                    </span>
+                    <Link
+                      href={newCustomerPathName}
+                      className="bg-blue-600 hover:bg-blue-700 text-white font-medium active:scale-95 px-3 py-1.5 rounded-md transition-all shadow-sm"
+                    >
+                      დაამატე ახალი
+                    </Link>
+                  </div>
+                )
+              ) : (
+                ""
+              )}
             </div>
 
             {isOpen && (
@@ -95,9 +96,6 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
                 onSelect={handleSelectCustomer}
               />
             )}
-          </div>
-
-          <div>
             <input
               name="address"
               placeholder="მისამართი"
@@ -106,9 +104,24 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
               required
               className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 placeholder:text-zinc-400 transition-all"
             />
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-0.5 bg-zinc-50 dark:bg-zinc-800/30 border border-zinc-200 dark:border-zinc-800 rounded-lg overflow-auto">
+              <label
+                htmlFor="delivery-date"
+                className="text-sm text-zinc-700 dark:text-zinc-300"
+              >
+                ჩაბარების თარიღი:
+              </label>
+              <input
+                name="delivery_date"
+                type="date"
+                value={formData.delivery_date ?? ""}
+                onChange={handleChange}
+                className="px-3 py-1.5 text-sm border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+              />
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <input
               name="phone"
               placeholder="+995 555 ..."
@@ -123,9 +136,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
               onChange={handleChange}
               className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 placeholder:text-zinc-400 transition-all"
             />
-          </div>
 
-          <div>
             <select
               itemType="number"
               name="payment_type_id"
@@ -139,7 +150,21 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
             </select>
           </div>
           <SaleItems orderId={orderId} onChangeAction={updateItemsInput} />
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+            <label className="flex gap-2 items-center">
+              <span className="text-sm dark:text-zinc-100">tag:</span>
+              <select
+                name="order_tag_id"
+                defaultValue={formData.order_tag_id ?? ""}
+                onChange={handleChange}
+                className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 transition-all cursor-pointer "
+              >
+                <option value=""></option>
+                <option value="1">არაგეგმიური</option>
+                <option value="2">followup</option>
+                <option value="3">ზეგანაკვეთური</option>
+              </select>
+            </label>
             <div className="flex whitespace-nowrap items-center gap-2 dark:text-zinc-100 text-sm">
               <span>საერთო ფასი</span>
               <input
@@ -149,7 +174,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
                 value={formData.price}
                 onChange={handleChange}
                 required
-                className="[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none w-full max-w-32  px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 placeholder:text-zinc-400 transition-all"
+                className="[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none w-full  px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 placeholder:text-zinc-400 transition-all"
               />
             </div>
             <select
@@ -163,22 +188,13 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
               <option value="2">405140217 LTD KILLER</option>
             </select>
           </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 bg-zinc-50 dark:bg-zinc-800/30 border border-zinc-200 dark:border-zinc-800 rounded-lg">
-            <label
-              htmlFor="delivery-date"
-              className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
-            >
-              ჩაბარების თარიღი:
-            </label>
-            <input
-              name="delivery_date"
-              type="date"
-              value={formData.delivery_date ?? ""}
-              onChange={handleChange}
-              className="px-3 py-1.5 text-sm border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
-            />
-          </div>
+          <textarea
+            placeholder="კომენტარი"
+            className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 placeholder:text-zinc-400 transition-all"
+            name="comment"
+            value={formData.comment}
+            onChange={handleChange}
+          />
         </div>
 
         <button

@@ -5,7 +5,6 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
   try {
-    console.log("start of fetchCustomers GET function");
     const supabase = await createClient();
     const id = req.nextUrl.searchParams.get("id")?.trim() ?? "";
     const mode = req.nextUrl.searchParams.get("mode"); // "exact" or "search"
