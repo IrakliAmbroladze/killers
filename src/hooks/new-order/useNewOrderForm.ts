@@ -22,7 +22,9 @@ export const useNewOrderForm = ({
 }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >,
   ) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -79,11 +81,13 @@ export const useNewOrderForm = ({
     }
     try {
       if (!formData.items) return;
-      console.log({ formData });
       const response = await addOrders([
         {
           ...formData,
           created_at: new Date().toISOString(),
+          order_tag_id: formData.order_tag_id
+            ? Number(formData.order_tag_id)
+            : null,
           items: [...formData.items],
         },
       ]);
