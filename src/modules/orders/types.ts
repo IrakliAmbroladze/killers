@@ -31,6 +31,7 @@ export interface Order {
   items: SaleItems[];
   order_tag_id: number | null;
   comment: string;
+  document_is_sent: boolean | null;
   price: number;
   provider_id: number;
   seller_id: string;
