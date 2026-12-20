@@ -13,6 +13,13 @@ import { OrderExtended } from "@/modules/orders/types";
 export const getColumnDefs = (
   gridRef: RefObject<AgGridReact<OrderExtended> | null>,
 ): ColDef<OrderExtended>[] => {
+  const tags = [
+    { id: 1, name: "არაგეგმიური" },
+    { id: 2, name: "followup" },
+    { id: 3, name: "ზეგანაკვეთური" },
+  ];
+  const tagNameById = new Map(tags.map((t) => [t.id, t.name]));
+
   return [
     {
       field: "delete",
@@ -102,6 +109,21 @@ export const getColumnDefs = (
         });
         return value?.join(", ");
       },
+    },
+    {
+      headerName: "tag",
+      field: "order_tag_id",
+      filterValueGetter: (p) => {
+        const id = p.data?.order_tag_id;
+        return id == null ? "" : (tagNameById.get(id) ?? "");
+      },
+      width: 120,
+      editable: true,
+      cellEditor: "agSelectCellEditor",
+      cellEditorParams: {
+        values: [null, ...tags.map((t) => t.id)],
+      },
+      valueFormatter: (p) => tagNameById.get(p.value) ?? "",
     },
     {
       field: "quantity",
