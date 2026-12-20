@@ -30,6 +30,7 @@ export interface Order {
   unit: string;
   items: SaleItems[];
   order_tag_id: number | null;
+  comment: string;
   price: number;
   provider_id: number;
   seller_id: string;

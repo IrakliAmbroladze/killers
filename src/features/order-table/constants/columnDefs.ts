@@ -127,6 +127,7 @@ export const getColumnDefs = (
       cellDataType: false,
       filter: "agTextColumnFilter",
     },
+    { field: "comment" },
     {
       field: "quantity",
       width: 100,
