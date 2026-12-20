@@ -127,6 +127,7 @@ export const getColumnDefs = (
       cellDataType: false,
       filter: "agTextColumnFilter",
     },
+    { field: "comment", width: 150 },
     {
       field: "quantity",
       width: 100,
@@ -205,6 +206,7 @@ export const getColumnDefs = (
       width: 120,
     },
     { field: "technician", editable: false },
+    { headerName: "sent", field: "document_is_sent", width: 100 },
     { field: "document", cellRenderer: Renderer.documentLinkRenderer },
     {
       headerName: "source",
