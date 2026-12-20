@@ -26,10 +26,7 @@ export const useNewOrderForm = ({
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
     >,
   ) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value === "" ? null : e.target.value,
-    }));
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
   const updateFormData = (key: string, value: string) =>
     setFormData((prev) => ({ ...prev, [key]: value }));
@@ -88,6 +85,9 @@ export const useNewOrderForm = ({
         {
           ...formData,
           created_at: new Date().toISOString(),
+          order_tag_id: formData.order_tag_id
+            ? Number(formData.order_tag_id)
+            : null,
           items: [...formData.items],
         },
       ]);
