@@ -124,6 +124,8 @@ export const getColumnDefs = (
         values: [null, ...tags.map((t) => t.id)],
       },
       valueFormatter: (p) => tagNameById.get(p.value) ?? "",
+      cellDataType: false,
+      filter: "agTextColumnFilter",
     },
     {
       field: "quantity",
