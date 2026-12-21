@@ -49,7 +49,7 @@ const OrderModal = () => {
         <div>გადახდა: {order.payment_types.name}</div>
         <div>
           პროცედურა:{" "}
-          {order.sale_items.map((item) => item.products?.name).join(", ")}
+          {order.sale_items?.map((item) => item.products?.name).join(", ")}
         </div>
         <div>შემსრულებელი: {order.providers.name}</div>
         <div>თანხა: {order.price}</div>

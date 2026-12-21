@@ -50,7 +50,10 @@ export const Provider = ({ children }: { children: React.ReactNode }) => {
       customers(id, name, description),
       payment_types(id, name),
       providers(id, name),
-      employees(id, display_name, role_id)
+      employees(id, display_name, role_id),
+      sale_items(
+        products(name)
+      )
     `,
       )
       .eq("id", id)
