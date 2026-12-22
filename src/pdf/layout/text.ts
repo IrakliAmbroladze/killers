@@ -60,12 +60,7 @@ export const drawInspectionCustomerNameSection = ({
   customer_name,
 }: drawInspectionCustomerNameSectionProps) => {
   cursor.move(font_size);
-  drawer.drawText(
-    `დასახელება: __________${customer_name}__________`,
-    MARGIN_X,
-    cursor.y,
-    {
-      size: font_size,
-    },
-  );
+  drawer.drawText(`დასახელება: ${customer_name}`, MARGIN_X, cursor.y, {
+    size: font_size,
+  });
 };
