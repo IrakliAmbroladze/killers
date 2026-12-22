@@ -30,11 +30,11 @@ export const drawSignatures = async ({
   const cursor_x = PAGE_WIDTH / 2 + 120;
   const line_y = 12.5;
   drawer.drawText("დამკვეთის წარმომადგენელი", MARGIN_X, cursor.y, {
-    size: 10,
+    size: 7,
     bold: true,
   });
   drawer.drawText("შემსრულებელი", cursor_x, cursor.y, {
-    size: 10,
+    size: 7,
     bold: true,
   });
   if (pageNumber === 1) {
@@ -74,7 +74,7 @@ export const drawSignatures = async ({
       atob(formData.executor.signature.replace(/^data:image\/png;base64,/, "")),
       (c) => c.charCodeAt(0),
     );
-    cursor.move(10);
+    cursor.move(5);
     const customerImg = await pdf.embedPng(customerPngBytes);
     const executorImg = await pdf.embedPng(executorPngBytes);
 

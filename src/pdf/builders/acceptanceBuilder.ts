@@ -108,21 +108,21 @@ export async function buildAcceptancePdf(formData: AcceptanceFormData) {
   const secondPage = pdf.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   const secondCursor = createCursor(secondPage);
   const secondDrawer = new PDFDrawer(pdf, secondPage, font, boldFont);
-  secondCursor.move(10);
+  secondCursor.move(4);
   secondDrawer.drawText("ტერიტორიის ინსპექტირება", 0, secondCursor.y, {
-    size: 10,
+    size: 9,
     bold: true,
     align: "center",
     maxWidth: PAGE_WIDTH,
   });
-  secondCursor.move(9);
+  secondCursor.move(4);
   drawInspectionCustomerNameSection({
     drawer: secondDrawer,
     cursor: secondCursor,
-    font_size: 9,
+    font_size: 8,
     customer_name: formData.customer.name,
   });
-  secondCursor.move(18);
+  secondCursor.move(8);
   drawDate({ drawer: secondDrawer, date: formData.date, cursor: secondCursor });
   //
   // გარე ტერიტორია
@@ -132,21 +132,22 @@ export async function buildAcceptancePdf(formData: AcceptanceFormData) {
     formData,
   });
 
-  secondCursor.move(500);
+  secondCursor.move(480);
   drawCapturedInsectsTable({
     drawer: secondDrawer,
     cursor: secondCursor,
     formData,
   });
-  secondCursor.move(145);
+  secondCursor.move(140);
   secondDrawer.drawParagraph(
     `კომენტარი: ${formData.comment}`,
-    MARGIN_X,
+    MARGIN_X - 30,
     secondCursor.y,
-    500,
+    580,
+    { size: 8, lineHeight: 1.2 },
   );
 
-  secondCursor.move(45);
+  secondCursor.move(95);
   drawSignatures({
     drawer: secondDrawer,
     cursor: secondCursor,
@@ -155,7 +156,7 @@ export async function buildAcceptancePdf(formData: AcceptanceFormData) {
     pdf,
     pageNumber: 2,
   });
-  secondDrawer.drawImage(stampImage, PAGE_WIDTH / 2 - 40, secondCursor.y - 60, {
+  secondDrawer.drawImage(stampImage, PAGE_WIDTH / 2 - 40, secondCursor.y - 70, {
     height: 80,
   });
   const pdfBytes = await pdf.save();
