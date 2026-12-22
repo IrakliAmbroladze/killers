@@ -17,7 +17,7 @@ export const drawDate = ({ drawer, date, cursor }: DrawDate) => {
     MARGIN_X,
     cursor.y + 15,
     {
-      size: 10,
+      size: 8,
       align: "right",
       maxWidth: PAGE_WIDTH - MARGIN_X * 2,
     },
@@ -60,12 +60,14 @@ export const drawInspectionCustomerNameSection = ({
   customer_name,
 }: drawInspectionCustomerNameSectionProps) => {
   cursor.move(font_size);
-  drawer.drawText(
-    `დასახელება: __________${customer_name}__________`,
+  drawer.drawParagraph(
+    `დასახელება: ${customer_name}`,
     MARGIN_X,
     cursor.y,
+    400,
     {
-      size: font_size,
+      size: 8,
+      lineHeight: 1.3,
     },
   );
 };

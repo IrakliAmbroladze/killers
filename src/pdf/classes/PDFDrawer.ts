@@ -110,14 +110,14 @@ export class PDFDrawer {
             start: { x: x + 1, y: y + size / 2 },
             end: { x: x + size / 2, y },
             thickness: 1,
-            color: rgb(0, 128 / 255, 0),
+            color: rgb(12 / 255, 12 / 255, 12 / 255),
           });
 
           this.page.drawLine({
             start: { x: x + size / 2, y },
             end: { x: x + size - 1, y: y + size - 1 },
             thickness: 1,
-            color: rgb(0, 128 / 255, 0),
+            color: rgb(12 / 255, 12 / 255, 12 / 255),
           });
         }
         break;
