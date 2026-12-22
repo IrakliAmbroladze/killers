@@ -61,7 +61,7 @@ export const drawInspectionCustomerNameSection = ({
 }: drawInspectionCustomerNameSectionProps) => {
   cursor.move(font_size);
   drawer.drawParagraph(
-    `დასახელება: ${customer_name} სსიპ სამედიცინო და ფარმაცევტული საქმიანობის რეგულირების სააგენტო`,
+    `დასახელება: ${customer_name}`,
     MARGIN_X,
     cursor.y,
     400,
