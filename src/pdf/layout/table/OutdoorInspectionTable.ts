@@ -26,20 +26,27 @@ export const drawInpectionTable = ({
   checkboxes,
   rowNumber = 1,
 }: drawInpectionTableProps) => {
-  drawer.drawTable(x, y, {
-    headers: [
-      { text: "", width: FIRST_COLUMN_WIDTH, align: "center" },
-      { text: title, width: SECOND_COLUMN_WIDTH, align: "center" },
-    ],
-    rows: areas.map((area, index) => [
-      { type: "text", text: String(index + rowNumber), align: "center" },
-      {
-        type: "text",
-        text: area,
-        align: "left",
-      },
-    ]),
-  });
+  drawer.drawTable(
+    x,
+    y,
+    {
+      headers: [
+        { text: "", width: FIRST_COLUMN_WIDTH, align: "center" },
+        { text: title, width: SECOND_COLUMN_WIDTH, align: "center" },
+      ],
+      rows: areas.map((area, index) => [
+        { type: "text", text: String(index + rowNumber), align: "center" },
+        {
+          type: "text",
+          text: area,
+          align: "left",
+        },
+      ]),
+    },
+    {
+      headerHeight: 14,
+    },
+  );
   checkboxes.forEach((chbx) => {
     drawer.drawCheckbox(
       x + chbx.x,

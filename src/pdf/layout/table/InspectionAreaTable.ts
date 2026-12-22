@@ -41,7 +41,7 @@ export const drawInpectionAreaTable = ({
   drawInpectionTable({
     drawer,
     x: MARGIN_X,
-    y: cursor.y - 145,
+    y: cursor.y - 136,
     formData,
     FIRST_COLUMN_WIDTH,
     SECOND_COLUMN_WIDTH,
@@ -53,7 +53,7 @@ export const drawInpectionAreaTable = ({
   drawInpectionTable({
     drawer,
     x: MARGIN_X,
-    y: cursor.y - 310,
+    y: cursor.y - 292,
     formData,
     FIRST_COLUMN_WIDTH,
     SECOND_COLUMN_WIDTH,

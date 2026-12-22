@@ -17,7 +17,7 @@ export const drawDate = ({ drawer, date, cursor }: DrawDate) => {
     MARGIN_X,
     cursor.y + 15,
     {
-      size: 10,
+      size: 8,
       align: "right",
       maxWidth: PAGE_WIDTH - MARGIN_X * 2,
     },
@@ -61,12 +61,12 @@ export const drawInspectionCustomerNameSection = ({
 }: drawInspectionCustomerNameSectionProps) => {
   cursor.move(font_size);
   drawer.drawParagraph(
-    `დასახელება: ${customer_name}`,
+    `დასახელება: ${customer_name} სსიპ სამედიცინო და ფარმაცევტული საქმიანობის რეგულირების სააგენტო`,
     MARGIN_X,
     cursor.y,
     400,
     {
-      size: 9,
+      size: 8,
       lineHeight: 1.3,
     },
   );
