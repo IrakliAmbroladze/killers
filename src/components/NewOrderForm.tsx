@@ -182,7 +182,7 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
               defaultValue={formData.provider_id}
               onChange={handleChange}
               required
-              className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 transition-all cursor-pointer"
+              className="w-full px-0.5 py-2.5 text-[11px] bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 transition-all cursor-pointer"
             >
               <option value="1">405049923 LTD KILL (VAT)</option>
               <option value="2">405140217 LTD KILLER</option>
