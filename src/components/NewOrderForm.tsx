@@ -154,6 +154,8 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
             list={[
               { key: "1", value: "one" },
               { key: "2", value: "two" },
+              { key: "3", value: "three" },
+              { key: "4", value: "four" },
             ]}
           />
           <SaleItems orderId={orderId} onChangeAction={updateItemsInput} />
