@@ -150,7 +150,12 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
               <option value="2">ხელზე</option>
             </select>
           </div>
-          <SearchSelect />
+          <SearchSelect
+            list={[
+              { key: "1", value: "one" },
+              { key: "2", value: "two" },
+            ]}
+          />
           <SaleItems orderId={orderId} onChangeAction={updateItemsInput} />
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
             <label className="flex gap-2 items-center">
