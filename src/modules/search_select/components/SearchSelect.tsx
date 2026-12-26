@@ -42,7 +42,7 @@ export const SearchSelect = ({
         onBlur={() => setShowModal(false)}
       />
       {showModal && (
-        <ul className="dark:text-white border dark:border-white mt-2 rounded-sm absolute left-0 right-0 bg-white dark:bg-black text-sm max-h-64 overflow-auto">
+        <ul className="dark:text-white border dark:border-white mt-2 rounded-sm absolute left-0 right-0 bg-white dark:bg-black text-sm max-h-56 overflow-auto">
           {filteredList.length &&
             filteredList.map((item) => (
               <li
