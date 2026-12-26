@@ -40,11 +40,11 @@ export const SearchSelect = ({
         }}
       />
       {showModal && filteredList.length ? (
-        <ul className="dark:text-white border dark:border-white mt-2 rounded-sm absolute left-0 right-0 bg-white dark:bg-black text-sm max-h-56 overflow-auto">
+        <ul className="dark:text-white border dark:border-white mt-2 rounded-sm absolute left-0 right-0 bg-white dark:bg-black text-sm max-h-56 overflow-auto z-50">
           {filteredList.map((item) => (
             <li
               key={item.key}
-              className=" hover:bg-gray-300 hover:cursor-pointer hover:text-black text-left px-2.5 py-1"
+              className=" hover:bg-gray-300 hover:cursor-pointer hover:text-black text-left px-2.5 py-1 "
               onMouseDown={() => {
                 setInputValue(item.value);
                 handleSelectAction({

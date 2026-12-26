@@ -41,7 +41,7 @@ export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
     }
   }, [isItemsDropdown]);
   return (
-    <div className="flex flex-row items-center gap-2 w-full">
+    <div className="flex flex-col items-center gap-2 w-full">
       <button
         type="button"
         onClick={() => {
