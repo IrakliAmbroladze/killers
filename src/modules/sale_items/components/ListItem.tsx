@@ -23,7 +23,7 @@ export const ListItem = ({
   return (
     <li className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto_auto] gap-2.5 items-center place-items-end my-2.5 border-b border-dashed p-1.5 ">
       {editingId === i.id ? (
-        <div className="flex gap-2 justify-self-start">
+        <div className="flex gap-2 justify-self-start w-full">
           <button onClick={() => setEditingId(null)}>x</button>
           <ItemsInput handleInputChange={handleProductChange} />
         </div>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Product } from "@/modules/sale_items";
 import { getProducts } from "../actions";
+import { SearchSelect } from "@/modules/search_select";
 
 type ItemsInputProps = {
   handleInputChange: (value: string) => void;
@@ -39,25 +40,39 @@ export const ItemsInput = ({ handleInputChange }: ItemsInputProps) => {
       itemsRef.current?.focus();
     }
   }, [isItemsDropdown]);
+  console.log({ items });
   return (
-    <div className="flex flex-col lg:flex-row items-center gap-2">
+    <div className="flex flex-col lg:flex-row items-center gap-2 w-full">
       {isItemsDropdown ? (
-        <select
-          name="items"
-          onChange={handleChange}
-          value={inputValue}
-          required
-          className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 transition-all cursor-pointer"
-        >
-          <option value="" disabled hidden>
-            items
-          </option>
-          {items.map((item) => (
-            <option key={item.id} value={item.id}>
-              {item.id.slice(-4)}: {item.name}
+        <>
+          <SearchSelect
+            list={items.map((item) => ({
+              key: item.id,
+              value: `${item.id.slice(-4)}: ${item.name}`,
+            }))}
+            handleSelectAction={(args) => {
+              if (!args) return;
+              handleInputChange(args.key);
+            }}
+          />
+
+          <select
+            name="items"
+            onChange={handleChange}
+            value={inputValue}
+            required
+            className="w-full px-3.5 py-2.5 text-sm bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-300 dark:border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 dark:text-zinc-100 transition-all cursor-pointer"
+          >
+            <option value="" disabled hidden>
+              items
             </option>
-          ))}
-        </select>
+            {items.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.id.slice(-4)}: {item.name}
+              </option>
+            ))}
+          </select>
+        </>
       ) : (
         <input
           ref={itemsRef}

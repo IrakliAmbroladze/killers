@@ -7,7 +7,6 @@ import { User } from "@supabase/supabase-js";
 import Link from "next/link";
 import { newCustomerPathName } from "@/app/protected/orders/constants/ordersPathName";
 import { SaleItems } from "@/modules/sale_items";
-import { SearchSelect } from "@/modules/search_select";
 
 export const NewOrderForm = ({ user }: { user: User | null }) => {
   const orderId = "";
@@ -150,22 +149,6 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
               <option value="2">ხელზე</option>
             </select>
           </div>
-          <SearchSelect
-            list={[
-              { key: "1", value: "one" },
-              { key: "2", value: "two" },
-              { key: "3", value: "three" },
-              { key: "4", value: "four" },
-            ]}
-            handleSelectAction={(args) => {
-              if (!args) {
-                console.log("empty selection");
-                return;
-              }
-              console.log("selected");
-              console.log(args.key, " ", args.value);
-            }}
-          />
           <SaleItems orderId={orderId} onChangeAction={updateItemsInput} />
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
             <label className="flex gap-2 items-center">
