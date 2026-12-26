@@ -34,7 +34,10 @@ export const SearchSelect = ({
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}
         onFocus={() => setShowModal(true)}
-        onBlur={() => setShowModal(false)}
+        onBlur={() => {
+          if (!filteredList.some((item) => item.value === inputValue)) return;
+          setShowModal(false);
+        }}
       />
       {showModal && filteredList.length ? (
         <ul className="dark:text-white border dark:border-white mt-2 rounded-sm absolute left-0 right-0 bg-white dark:bg-black text-sm max-h-56 overflow-auto">
