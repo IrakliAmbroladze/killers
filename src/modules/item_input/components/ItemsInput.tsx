@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Product } from "@/modules/sale_items";
 import { getProducts } from "../actions";
-import { SearchSelect } from "@/modules/shared";
+import { SearchSelect } from "@/shared";
 
 type ItemsInputProps = {
   handleInputChange: (value: string) => void;
