@@ -1,6 +1,8 @@
 import "server-only";
 import { createClient } from "@/utils/supabase/server";
 import { SaleItem } from "./types";
+import { revalidatePath } from "next/cache";
+import { ordersPathName } from "@/app/protected/orders/constants/ordersPathName";
 
 export async function fetchSaleItems(orderId: string): Promise<SaleItem[]> {
   if (!orderId) return [];
@@ -50,6 +52,7 @@ export async function updateSaleItems(
     }),
   ]);
   const failed = results.find((r) => r.error);
+  revalidatePath(ordersPathName);
   if (failed?.error) throw failed.error;
 }
 
