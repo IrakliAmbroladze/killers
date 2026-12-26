@@ -157,9 +157,13 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
               { key: "3", value: "three" },
               { key: "4", value: "four" },
             ]}
-            handleSelectAction={({ key, value }) => {
+            handleSelectAction={(args) => {
+              if (!args) {
+                console.log("empty selection");
+                return;
+              }
               console.log("selected");
-              console.log(key, " ", value);
+              console.log(args.key, " ", args.value);
             }}
           />
           <SaleItems orderId={orderId} onChangeAction={updateItemsInput} />

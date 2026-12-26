@@ -1,14 +1,19 @@
 "use client";
-import { VscClearAll } from "react-icons/vsc";
+import { MdFormatClear } from "react-icons/md";
 import { useEffect, useState } from "react";
+
+type SelectOption = { key: string; value: string };
+type SelectProps = SelectOption | null;
+
+type SearchSelectProps = {
+  list: ReadonlyArray<SelectOption>;
+  handleSelectAction: (selection: SelectProps) => void;
+};
 
 export const SearchSelect = ({
   list,
   handleSelectAction,
-}: {
-  list: Array<{ [key: string]: string }>;
-  handleSelectAction: ({ key, value }: { key: string; value: string }) => void;
-}) => {
+}: SearchSelectProps) => {
   const [inputValue, setInputValue] = useState("");
   const [filteredList, setFilteredList] = useState(list);
   const [showModal, setShowModal] = useState(false);
@@ -21,10 +26,11 @@ export const SearchSelect = ({
   }, [inputValue, list]);
   return (
     <div className="relative">
-      <VscClearAll
+      <MdFormatClear
         className="absolute bottom-0 right-2 top-0 my-auto dark:text-white cursor-pointer"
         onClick={() => {
           setInputValue("");
+          handleSelectAction(null);
         }}
       />
       <input
