@@ -52,6 +52,7 @@ export function SaleItemsFields({ items, onChangeAction }: Props) {
           />
         ))}
       </ul>
+
       <button
         className="cursor-pointer hover:underline text-sm "
         onClick={handleClick}

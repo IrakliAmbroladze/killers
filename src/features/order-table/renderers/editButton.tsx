@@ -20,10 +20,8 @@ export const createEditButton = () => {
     const [changedItems, setChangedItems] = useState<SaleItem[] | null>(null);
     const disableSaveBtn = !changedItems || isLoading;
     const handleItemsSave = async () => {
-      console.log("got here");
       if (!changedItems) return;
       setIsLoading(true);
-      console.log({ changedItems });
       await updateSaleItemsAction(orderId, changedItems);
       setIsLoading(false);
       setIsModalOpen(false);
