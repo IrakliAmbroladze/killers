@@ -1,6 +1,6 @@
 "use client";
 import { MdFormatClear } from "react-icons/md";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 type SelectOption = { key: string; value: string };
 type SelectProps = SelectOption | null;
@@ -15,15 +15,8 @@ export const SearchSelect = ({
   handleSelectAction,
 }: SearchSelectProps) => {
   const [inputValue, setInputValue] = useState("");
-  const [filteredList, setFilteredList] = useState(list);
   const [showModal, setShowModal] = useState(false);
-  useEffect(() => {
-    if (!inputValue) {
-      setFilteredList(list);
-    } else {
-      setFilteredList(list.filter((item) => item.value.includes(inputValue)));
-    }
-  }, [inputValue, list]);
+  const filteredList = list.filter((item) => item.value.includes(inputValue));
   return (
     <div className="relative w-full">
       <MdFormatClear
