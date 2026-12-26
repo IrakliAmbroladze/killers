@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 
 export const SearchSelect = ({
   list,
+  handleSelectAction,
 }: {
   list: Array<{ [key: string]: string }>;
+  handleSelectAction: ({ key, value }: { key: string; value: string }) => void;
 }) => {
   const [inputValue, setInputValue] = useState("");
   const [filteredList, setFilteredList] = useState(list);
@@ -40,7 +42,13 @@ export const SearchSelect = ({
               <li
                 key={item.key}
                 className=" hover:bg-gray-300 hover:cursor-pointer hover:text-black text-left px-2.5 py-1"
-                onMouseDown={() => setInputValue(item.value)}
+                onMouseDown={() => {
+                  setInputValue(item.value);
+                  handleSelectAction({
+                    key: item.key,
+                    value: item.value,
+                  });
+                }}
               >
                 {item.value}
               </li>

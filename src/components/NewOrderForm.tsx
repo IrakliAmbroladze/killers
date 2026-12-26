@@ -157,6 +157,10 @@ export const NewOrderForm = ({ user }: { user: User | null }) => {
               { key: "3", value: "three" },
               { key: "4", value: "four" },
             ]}
+            handleSelectAction={({ key, value }) => {
+              console.log("selected");
+              console.log(key, " ", value);
+            }}
           />
           <SaleItems orderId={orderId} onChangeAction={updateItemsInput} />
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
