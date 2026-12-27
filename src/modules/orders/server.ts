@@ -45,7 +45,10 @@ export const getOrders = async ({
         payment_types (id, name),
         providers (id, name),
         employees (id, display_name, role_id),
-        sale_items (id, product_id, quantity, unit, products (name)),
+        sale_items (
+          id, product_id, quantity, unit,
+          products (name, product_categories (categories (id, name)))
+        ),
         order_tags (id, name)
         `,
       )
