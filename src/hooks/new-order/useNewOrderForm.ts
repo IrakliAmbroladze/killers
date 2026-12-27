@@ -1,9 +1,12 @@
 import { addOrders, fetchCustomers } from "@/lib";
 import { SaleItem } from "@/modules/sale_items";
 import { Order, Customer } from "@/types";
-import { useState } from "react";
+import { useRef, useState } from "react";
 // import { insertOrder } from "@/lib";
 import { useDebouncedCallback } from "use-debounce";
+
+const CONTACT_FIELDS = ["address", "phone", "email"] as const;
+type ContactValues = Partial<Record<(typeof CONTACT_FIELDS)[number], string>>;
 
 export const useNewOrderForm = ({
   formData,
@@ -21,6 +24,32 @@ export const useNewOrderForm = ({
   initialData: Partial<Order>;
 }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Current customer input, used to ignore lookups that finish too late
+  const latestCustomerInput = useRef("");
+  // Contact values that came from the customer rather than being typed
+  const autofilled = useRef<ContactValues>({});
+
+  // Fills fields that are empty or still hold the previous customer's data,
+  // so anything the user typed is kept
+  const fillContactFields = (customer: Customer) => {
+    const previous = autofilled.current;
+    const next: ContactValues = {};
+    for (const field of CONTACT_FIELDS) {
+      next[field] = customer[field] ?? "";
+    }
+    autofilled.current = next;
+
+    setFormData((prev) => {
+      const updated = { ...prev };
+      for (const field of CONTACT_FIELDS) {
+        const current = prev[field] ?? "";
+        const canReplace = !current || current === previous[field];
+        if (canReplace && current !== next[field]) updated[field] = next[field];
+      }
+      return updated;
+    });
+  };
+
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
@@ -49,13 +78,17 @@ export const useNewOrderForm = ({
     }
     searchCustomers(value);
     const res = await fetchCustomers(value, "exact");
-    setCustomer(res?.[0] ?? null);
+    if (latestCustomerInput.current !== value) return;
+    const found = res?.[0] ?? null;
+    setCustomer(found);
+    if (found) fillContactFields(found);
   }, 500);
 
   const handleCustomerInput = async (
     e: React.ChangeEvent<HTMLInputElement>,
   ) => {
     handleChange(e);
+    latestCustomerInput.current = e.target.value;
     debouncedSearch(e.target.value);
   };
 
@@ -94,6 +127,7 @@ export const useNewOrderForm = ({
       if (response.status == "OK") {
         alert(response.message);
         setFormData(initialData);
+        autofilled.current = {};
       } else {
         throw new Error(response.message);
       }
@@ -107,7 +141,9 @@ export const useNewOrderForm = ({
 
   const handleSelectCustomer = (cust: Customer) => {
     setFormData((prev) => ({ ...prev, customer_id: cust.id }));
+    latestCustomerInput.current = cust.id;
     setCustomer(cust);
+    fillContactFields(cust);
     closeSearch();
   };
 

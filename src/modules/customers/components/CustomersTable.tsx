@@ -5,6 +5,16 @@ import type { Customer } from "@/types";
 import { editCustomer } from "@/lib/editCustomer";
 import { ContractorStatus } from "./ContractorStatus";
 
+const CONTACT_FIELDS = ["address", "phone", "email"] as const;
+
+const emptyEdit = {
+  name: "",
+  description: "",
+  address: "",
+  phone: "",
+  email: "",
+};
+
 type Props = {
   data: Customer[];
 };
@@ -18,8 +28,7 @@ export default function CustomersTable({ data }: Props) {
 
   // Edit state
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [editedName, setEditedName] = useState("");
-  const [editedDescription, setEditedDescription] = useState("");
+  const [edited, setEdited] = useState(emptyEdit);
   const [isSaving, setIsSaving] = useState(false);
 
   const pageSize = 50;
@@ -66,48 +75,57 @@ export default function CustomersTable({ data }: Props) {
 
   const handleEdit = (customer: Customer) => {
     setEditingId(customer.id);
-    setEditedName(customer.name);
-    setEditedDescription(customer.description ?? "");
+    setEdited({
+      name: customer.name,
+      description: customer.description ?? "",
+      address: customer.address ?? "",
+      phone: customer.phone ?? "",
+      email: customer.email ?? "",
+    });
   };
 
-  const handleSave = async (customer: Customer) => {
-    // Store previous values for rollback
-    const previousName = customer.name;
-    const previousDescription = customer.description;
+  const handleFieldChange = (field: keyof typeof emptyEdit, value: string) =>
+    setEdited((prev) => ({ ...prev, [field]: value }));
 
-    const updatedCustomer = {
-      ...customer,
-      name: editedName,
-      description: editedDescription || null,
-    };
-
-    // Optimistic update - update state immediately
+  const applyChanges = (id: string, changes: Partial<Customer>) =>
     setCustomers((prev) =>
-      prev.map((c) => (c.id === customer.id ? updatedCustomer : c)),
+      prev.map((c) => (c.id === id ? { ...c, ...changes } : c)),
     );
 
+  const handleSave = async (customer: Customer) => {
+    const values = {
+      name: edited.name,
+      description: edited.description || null,
+      address: edited.address.trim() || null,
+      phone: edited.phone.trim() || null,
+      email: edited.email.trim() || null,
+    };
+
+    // Keep only the edited fields, plus their old values for rollback
+    const changedKeys = (Object.keys(values) as (keyof typeof values)[]).filter(
+      (key) => (values[key] ?? "") !== (customer[key] ?? ""),
+    );
+    const pick = (source: Partial<Customer>): Partial<Omit<Customer, "id">> =>
+      Object.fromEntries(changedKeys.map((key) => [key, source[key] ?? null]));
+    const changes = pick(values);
+    const previous = pick(customer);
+
     setEditingId(null);
+    if (changedKeys.length === 0) return;
+
+    // Optimistic update - update state immediately
+    applyChanges(customer.id, changes);
     setIsSaving(true);
 
     try {
-      const response = await editCustomer(updatedCustomer);
+      const response = await editCustomer(customer.id, changes);
 
       if (response.status !== "OK") {
         throw new Error("Update failed");
       }
     } catch (error) {
       // Rollback on error
-      setCustomers((prev) =>
-        prev.map((c) =>
-          c.id === customer.id
-            ? {
-                ...customer,
-                name: previousName,
-                description: previousDescription,
-              }
-            : c,
-        ),
-      );
+      applyChanges(customer.id, previous);
       console.error("Update failed:", error);
       alert("❌ დაფიქსირდა შეცდომა");
     } finally {
@@ -117,8 +135,7 @@ export default function CustomersTable({ data }: Props) {
 
   const handleCancel = () => {
     setEditingId(null);
-    setEditedName("");
-    setEditedDescription("");
+    setEdited(emptyEdit);
   };
 
   return (
@@ -165,6 +182,7 @@ export default function CustomersTable({ data }: Props) {
                 "id",
                 "name",
                 "description",
+                ...CONTACT_FIELDS,
                 "contractor",
                 "source",
                 "source_comment",
@@ -220,8 +238,10 @@ export default function CustomersTable({ data }: Props) {
                       <input
                         type="text"
                         className="border px-2 py-1 rounded w-full"
-                        value={editedName}
-                        onChange={(e) => setEditedName(e.target.value)}
+                        value={edited.name}
+                        onChange={(e) =>
+                          handleFieldChange("name", e.target.value)
+                        }
                       />
                     ) : (
                       c.name
@@ -232,15 +252,36 @@ export default function CustomersTable({ data }: Props) {
                       <input
                         type="text"
                         className="border px-2 py-1 rounded w-full"
-                        value={editedDescription}
-                        onChange={(e) => setEditedDescription(e.target.value)}
+                        value={edited.description}
+                        onChange={(e) =>
+                          handleFieldChange("description", e.target.value)
+                        }
                       />
                     ) : (
                       (c.description ?? "-")
                     )}
                   </td>
+                  {CONTACT_FIELDS.map((field) => (
+                    <td key={field} className="border px-3 py-2">
+                      {isEditing ? (
+                        <input
+                          type="text"
+                          className="border px-2 py-1 rounded w-full min-w-40"
+                          value={edited[field]}
+                          onChange={(e) =>
+                            handleFieldChange(field, e.target.value)
+                          }
+                        />
+                      ) : (
+                        c[field] || "-"
+                      )}
+                    </td>
+                  ))}
                   <td className="border px-3 py-2">
-                    <ContractorStatus customer={c} />
+                    <ContractorStatus
+                      customer={c}
+                      onUpdated={(changes) => applyChanges(c.id, changes)}
+                    />
                   </td>
                   <td className="border px-3 py-2">{c.source ?? "-"}</td>
                   <td className="border px-3 py-2">
@@ -253,7 +294,7 @@ export default function CustomersTable({ data }: Props) {
 
             {paginated.length === 0 && (
               <tr>
-                <td className="px-3 py-2 border text-center" colSpan={8}>
+                <td className="px-3 py-2 border text-center" colSpan={11}>
                   No customers found.
                 </td>
               </tr>
