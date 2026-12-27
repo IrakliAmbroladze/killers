@@ -10,7 +10,7 @@ const DownloadCSV = ({
   return (
     <button
       onClick={onClick}
-      className="hover:underline border rounded-lg px-2.5 py-0.5 cursor-pointer text-s"
+      className="hover:underline border rounded-lg px-2.5 py-1.5 lg:py-0.5 cursor-pointer"
     >
       {children}
     </button>
