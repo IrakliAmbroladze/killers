@@ -6,4 +6,5 @@ export { insertCustomer } from "./insertCustomer";
 export { deleteOrders } from "./deleteOrders";
 export { addOrders } from "./addOrders";
 export { editOrder } from "./editOrder";
+export { editOrders } from "./editOrders";
 export * from "./supabase";

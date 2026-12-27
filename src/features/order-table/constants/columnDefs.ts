@@ -15,7 +15,10 @@ const SERVICE_CATEGORY_ID = 2;
 
 export const getColumnDefs = (
   gridRef: RefObject<AgGridReact<OrderExtended> | null>,
+  isSmallScreen: boolean,
 ): ColDef<OrderExtended>[] => {
+  // null, not undefined: AG Grid ignores undefined and would keep the columns pinned
+  const actionsPinned = isSmallScreen ? null : "left";
   const tags = [
     { id: 1, name: "არაგეგმიური" },
     { id: 2, name: "followup" },
@@ -29,7 +32,7 @@ export const getColumnDefs = (
       headerName: "D",
       cellRenderer: Renderer.createDeleteButton(gridRef),
       editable: false,
-      pinned: "left",
+      pinned: actionsPinned,
       filter: false,
       width: 50,
     } as unknown as ColDef<OrderExtended>,
@@ -38,7 +41,7 @@ export const getColumnDefs = (
       headerName: "C",
       cellRenderer: Renderer.createCopyButton(gridRef),
       editable: false,
-      pinned: "left",
+      pinned: actionsPinned,
       filter: false,
       width: 50,
     } as unknown as ColDef<OrderExtended>,
@@ -47,7 +50,7 @@ export const getColumnDefs = (
       headerName: "S",
       cellRenderer: Renderer.SaveButton,
       editable: false,
-      pinned: "left",
+      pinned: actionsPinned,
       filter: false,
       width: 50,
     } as unknown as ColDef<OrderExtended>,
@@ -56,7 +59,7 @@ export const getColumnDefs = (
       headerName: "V",
       cellRenderer: Renderer.createViewButton(),
       editable: false,
-      pinned: "left",
+      pinned: actionsPinned,
       filter: false,
       width: 50,
     } as unknown as ColDef<OrderExtended>,
