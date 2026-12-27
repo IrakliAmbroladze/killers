@@ -24,7 +24,7 @@ export async function updateSaleItems(
     .from("sale_items")
     .select("id")
     .eq("order_id", orderId);
-  if (!sale_items_ids.data) return;
+  if (sale_items_ids.error) throw sale_items_ids.error;
   const sale_items_ids_mapped = sale_items_ids.data.map(
     (object_of_id) => object_of_id.id,
   );
