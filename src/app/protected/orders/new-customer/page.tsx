@@ -54,6 +54,24 @@ export default function NewCustomerPage() {
               placeholder="აღწერა"
               className="w-full p-1 border rounded"
             />
+            <input
+              type="text"
+              name="address"
+              placeholder="მისამართი"
+              className="w-full p-1 border rounded"
+            />
+            <input
+              type="tel"
+              name="phone"
+              placeholder="+995 555 ..."
+              className="w-full p-1 border rounded"
+            />
+            <input
+              type="email"
+              name="email"
+              placeholder="email"
+              className="w-full p-1 border rounded"
+            />
             <select
               name="source"
               value={source}

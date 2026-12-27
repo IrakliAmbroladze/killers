@@ -5,7 +5,15 @@ import { Customer } from "@/types";
 import { useState } from "react";
 import Modal from "@/components/ui/modal";
 
-export const ContractorStatus = ({ customer }: { customer: Customer }) => {
+type ContractorChanges = Partial<Pick<Customer, "contractor" | "leave_reason">>;
+
+export const ContractorStatus = ({
+  customer,
+  onUpdated,
+}: {
+  customer: Customer;
+  onUpdated: (changes: ContractorChanges) => void;
+}) => {
   const [isUpdating, setIsUpdating] = useState(false);
   const [checkStatus, setCheckStatus] = useState<boolean>(
     customer.contractor ?? false,
@@ -13,15 +21,16 @@ export const ContractorStatus = ({ customer }: { customer: Customer }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [reason, setReason] = useState("");
 
-  const updateCustomer = async (testCustomer: Customer) => {
+  const updateCustomer = async (changes: ContractorChanges) => {
     const previousValue = checkStatus;
-    setCheckStatus(testCustomer.contractor ?? false);
+    setCheckStatus(changes.contractor ?? false);
     setIsUpdating(true);
     try {
-      const response = await editCustomer(testCustomer);
+      const response = await editCustomer(customer.id, changes);
       if (response.status !== "OK") {
         throw new Error("Update failed");
       }
+      onUpdated(changes);
     } catch (error) {
       setCheckStatus(previousValue);
       console.error("Update failed:", error);
@@ -37,7 +46,7 @@ export const ContractorStatus = ({ customer }: { customer: Customer }) => {
       setIsModalOpen(true);
       return;
     }
-    updateCustomer({ ...customer, contractor: checked });
+    updateCustomer({ contractor: checked });
   };
 
   const handleConfirmLeaveReason = async () => {
@@ -47,7 +56,6 @@ export const ContractorStatus = ({ customer }: { customer: Customer }) => {
     }
     setIsModalOpen(false);
     await updateCustomer({
-      ...customer,
       contractor: false,
       leave_reason: reason.trim(),
     });
