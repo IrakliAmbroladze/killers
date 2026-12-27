@@ -32,7 +32,7 @@ const OrderTable = ({
     gridRef.current!.api.exportDataAsCsv();
   }, []);
   return (
-    <div className="flex flex-col h-[calc(100dvh-100px)]">
+    <div className="flex flex-col h-[calc(100dvh-40px)]">
       <div className="flex flex-wrap items-center justify-center gap-2 px-2 mb-2 text-sm sm:text-base lg:justify-around">
         <DateRange />
         {["new-order", "new-customer"].map((n) => (
