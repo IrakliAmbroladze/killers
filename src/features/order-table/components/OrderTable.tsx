@@ -44,7 +44,7 @@ const OrderTable = ({
             {n}
           </Link>
         ))}
-        <DownloadCSV onClick={onBtnExport}>Download CSV</DownloadCSV>
+        <DownloadCSV onClick={onBtnExport}>CSV</DownloadCSV>
         {constants.bulkActionButtons.map((b) => (
           <BulkActionButton
             key={b.text}
