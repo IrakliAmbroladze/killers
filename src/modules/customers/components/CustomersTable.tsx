@@ -87,9 +87,13 @@ export default function CustomersTable({ data }: Props) {
   const handleFieldChange = (field: keyof typeof emptyEdit, value: string) =>
     setEdited((prev) => ({ ...prev, [field]: value }));
 
+  const applyChanges = (id: string, changes: Partial<Customer>) =>
+    setCustomers((prev) =>
+      prev.map((c) => (c.id === id ? { ...c, ...changes } : c)),
+    );
+
   const handleSave = async (customer: Customer) => {
-    const updatedCustomer = {
-      ...customer,
+    const values = {
       name: edited.name,
       description: edited.description || null,
       address: edited.address.trim() || null,
@@ -97,25 +101,31 @@ export default function CustomersTable({ data }: Props) {
       email: edited.email.trim() || null,
     };
 
-    // Optimistic update - update state immediately
-    setCustomers((prev) =>
-      prev.map((c) => (c.id === customer.id ? updatedCustomer : c)),
+    // Keep only the edited fields, plus their old values for rollback
+    const changedKeys = (Object.keys(values) as (keyof typeof values)[]).filter(
+      (key) => (values[key] ?? "") !== (customer[key] ?? ""),
     );
+    const pick = (source: Partial<Customer>): Partial<Omit<Customer, "id">> =>
+      Object.fromEntries(changedKeys.map((key) => [key, source[key] ?? null]));
+    const changes = pick(values);
+    const previous = pick(customer);
 
     setEditingId(null);
+    if (changedKeys.length === 0) return;
+
+    // Optimistic update - update state immediately
+    applyChanges(customer.id, changes);
     setIsSaving(true);
 
     try {
-      const response = await editCustomer(updatedCustomer);
+      const response = await editCustomer(customer.id, changes);
 
       if (response.status !== "OK") {
         throw new Error("Update failed");
       }
     } catch (error) {
       // Rollback on error
-      setCustomers((prev) =>
-        prev.map((c) => (c.id === customer.id ? customer : c)),
-      );
+      applyChanges(customer.id, previous);
       console.error("Update failed:", error);
       alert("❌ დაფიქსირდა შეცდომა");
     } finally {
@@ -268,7 +278,10 @@ export default function CustomersTable({ data }: Props) {
                     </td>
                   ))}
                   <td className="border px-3 py-2">
-                    <ContractorStatus customer={c} />
+                    <ContractorStatus
+                      customer={c}
+                      onUpdated={(changes) => applyChanges(c.id, changes)}
+                    />
                   </td>
                   <td className="border px-3 py-2">{c.source ?? "-"}</td>
                   <td className="border px-3 py-2">
