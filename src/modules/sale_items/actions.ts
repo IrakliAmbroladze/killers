@@ -9,7 +9,7 @@ export const updateSaleItemsAction = async (
   items: SaleItem[] | null,
 ) => {
   if (!items) return;
-  updateSaleItems(orderId, items);
+  await updateSaleItems(orderId, items);
 };
 
 export const getProductAction = async (productId: string) => {

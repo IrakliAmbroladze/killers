@@ -22,10 +22,16 @@ export const createEditButton = () => {
     const handleItemsSave = async () => {
       if (!changedItems) return;
       setIsLoading(true);
-      await updateSaleItemsAction(orderId, changedItems);
-      setIsLoading(false);
-      setIsModalOpen(false);
-      router.refresh();
+      try {
+        await updateSaleItemsAction(orderId, changedItems);
+        setIsModalOpen(false);
+        router.refresh();
+      } catch (error) {
+        console.error("Failed to save sale items:", error);
+        alert("შენახვა ვერ მოხერხდა");
+      } finally {
+        setIsLoading(false);
+      }
     };
     const handleItemsChange = (newItems: SaleItem[]) => {
       setChangedItems(newItems);

@@ -10,6 +10,9 @@ import { validDecimalNumberRegex } from "@/constants/regex";
 import { OrderExtended } from "@/modules/orders/types";
 // import * as Utils from "@/utils";
 
+// id of the "service" row in the categories table
+const SERVICE_CATEGORY_ID = 2;
+
 export const getColumnDefs = (
   gridRef: RefObject<AgGridReact<OrderExtended> | null>,
 ): ColDef<OrderExtended>[] => {
@@ -105,6 +108,10 @@ export const getColumnDefs = (
       cellRenderer: Renderer.createEditButton(),
       valueGetter: (params) => {
         const value = params?.data?.sale_items.map((item) => {
+          const isService = item.products?.product_categories.some(
+            (pc) => pc.categories.id === SERVICE_CATEGORY_ID,
+          );
+          if (isService) return item.products?.name;
           return `${item.product_id.slice(-4)} ${item.products?.name} ${item.quantity}${item.unit}`;
         });
         return value?.join(", ");

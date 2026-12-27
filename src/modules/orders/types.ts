@@ -15,6 +15,15 @@ export type SaleItems = {
   } | null;
 };
 
+export type SaleItemWithCategories = Omit<SaleItems, "products"> & {
+  products: {
+    name: string;
+    product_categories: {
+      categories: { id: number; name: string };
+    }[];
+  } | null;
+};
+
 export type OrderTag = {
   id: number;
   name: string;
@@ -52,6 +61,6 @@ export interface OrderExtended extends Order {
   payment_types: PaymentType;
   providers: Provider;
   employees: Employee;
-  sale_items: SaleItems[];
+  sale_items: SaleItemWithCategories[];
   order_tags: OrderTag;
 }
