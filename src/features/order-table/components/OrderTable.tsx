@@ -5,6 +5,7 @@ import { AgGridReact } from "ag-grid-react";
 import * as constants from "../constants";
 import Link from "next/link";
 import { OrderExtended } from "@/types";
+import { useIsSmallScreen } from "@/hooks/useIsSmallScreen";
 import DateRange from "./DateRange";
 import BulkActionButton from "./BulkActionButton";
 import DownloadCSV from "./DownloadCSV";
@@ -22,19 +23,23 @@ const OrderTable = ({
 }) => {
   const gridRef = useRef<AgGridReact<OrderExtended> | null>(null);
 
-  const columnDefs = useMemo(() => constants.getColumnDefs(gridRef), [gridRef]);
+  const isSmallScreen = useIsSmallScreen(767);
+  const columnDefs = useMemo(
+    () => constants.getColumnDefs(gridRef, isSmallScreen),
+    [gridRef, isSmallScreen],
+  );
   const onBtnExport = useCallback(() => {
     gridRef.current!.api.exportDataAsCsv();
   }, []);
   return (
-    <div style={{ height: "calc(100vh - 100px)" }}>
-      <div className="flex justify-around mb-2">
+    <div className="flex flex-col h-[calc(100dvh-100px)]">
+      <div className="flex flex-wrap items-center justify-center gap-2 px-2 mb-2 text-sm sm:text-base lg:justify-around">
         <DateRange />
         {["new-order", "new-customer"].map((n) => (
           <Link
             key={n}
             href={`./${constants.pageName}/${n}`}
-            className="hover:underline border rounded-lg px-2.5 py-0.5"
+            className="hover:underline border rounded-lg px-2.5 py-1.5 lg:py-0.5"
           >
             {n}
           </Link>
@@ -49,13 +54,15 @@ const OrderTable = ({
           />
         ))}
       </div>
-      <Suspense fallback={<div>loading data ...</div>}>
-        <PromiseComponent
-          ordersPromise={ordersPromise}
-          columnDefs={columnDefs}
-          gridRef={gridRef}
-        />
-      </Suspense>
+      <div className="flex-1 min-h-80">
+        <Suspense fallback={<div>loading data ...</div>}>
+          <PromiseComponent
+            ordersPromise={ordersPromise}
+            columnDefs={columnDefs}
+            gridRef={gridRef}
+          />
+        </Suspense>
+      </div>
     </div>
   );
 };
