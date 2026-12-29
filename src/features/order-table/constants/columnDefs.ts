@@ -110,14 +110,26 @@ export const getColumnDefs = (
       editable: false,
       cellRenderer: Renderer.createEditButton(),
       valueGetter: (params) => {
-        const value = params?.data?.sale_items.map((item) => {
+        const order: Record<string, number> = {
+          "4862014502": 1,
+          "4862014503": 2,
+        };
+
+        const items = [...(params?.data?.sale_items ?? [])].sort(
+          (a, b) => (order[a.product_id] ?? 3) - (order[b.product_id] ?? 3),
+        );
+
+        const value = items.map((item) => {
           const isService = item.products?.product_categories.some(
             (pc) => pc.categories.id === SERVICE_CATEGORY_ID,
           );
+
           if (isService) return item.products?.name;
+
           return `${item.product_id.slice(-4)} ${item.products?.name} ${item.quantity}${item.unit}`;
         });
-        return value?.join(", ");
+
+        return value.join(", ");
       },
     },
     {
