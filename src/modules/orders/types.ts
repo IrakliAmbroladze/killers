@@ -35,8 +35,6 @@ export interface Order {
   customer_id: string;
   address: string;
   payment_type_id: number;
-  quantity: number;
-  unit: string;
   items: SaleItems[];
   order_tag_id: number | null;
   comment: string;
