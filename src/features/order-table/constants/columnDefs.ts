@@ -227,9 +227,13 @@ export const getColumnDefs = (
       valueFormatter: formatAgGridDate,
       width: 120,
     },
-    { field: "technician", editable: false },
+    { field: "technician", editable: false, width: 150 },
     { headerName: "sent", field: "document_is_sent", width: 100 },
-    { field: "document", cellRenderer: Renderer.documentLinkRenderer },
+    {
+      field: "document",
+      cellRenderer: Renderer.documentLinkRenderer,
+      width: 100,
+    },
     {
       headerName: "source",
       field: "customers.source",
