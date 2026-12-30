@@ -131,6 +131,7 @@ export const getColumnDefs = (
 
         return value.join(", ");
       },
+      width: 400,
     },
     {
       headerName: "tag",
@@ -150,29 +151,6 @@ export const getColumnDefs = (
       filter: "agTextColumnFilter",
     },
     { field: "comment", width: 150 },
-    {
-      field: "quantity",
-      width: 100,
-      editable: true,
-      valueFormatter: (params) => {
-        return params.value != null ? Number(params.value).toFixed(2) : "";
-      },
-      valueParser: (params) => {
-        const input = params.newValue?.toString().trim();
-
-        if (!validDecimalNumberRegex.test(input)) {
-          alert("⚠️ ჩაწერე მხოლოდ რიცხვი. ათწილადისთვის გამოიყენე წერტილი (.)");
-          return params.oldValue;
-        }
-        return Number(input);
-      },
-      cellClass: "ag-right-aligned-cell",
-      filter: "agNumberColumnFilter",
-    },
-    {
-      field: "unit",
-      width: 100,
-    },
     {
       headerName: "Total",
       field: "price",
